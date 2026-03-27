@@ -165,7 +165,7 @@ function HeroSection() {
           </div>
 
           <h1 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2.6rem, 5.5vw, 4.8rem)", lineHeight: 1.05, color: WHITE, marginBottom: "1.5rem" }}>
-            Winnipeg's Go-To Spot<br />
+            Winnipeg&apos;s Go-To Spot<br />
             <em style={{ fontStyle: "italic", color: GOLD }}>for Clean Fades</em><br />
             &amp; Sharp Cuts
           </h1>
@@ -332,6 +332,14 @@ function WhyUsSection() {
     { num: "05", title: "Convenient Location", desc: "Located at 612 Ellice Ave, Winnipeg. Easy access with nearby transit routes." },
   ];
 
+  // Create refs array at component level before rendering
+  const itemRef0 = useFadeIn(0 * 80);
+  const itemRef1 = useFadeIn(1 * 80);
+  const itemRef2 = useFadeIn(2 * 80);
+  const itemRef3 = useFadeIn(3 * 80);
+  const itemRef4 = useFadeIn(4 * 80);
+  const itemRefs = [itemRef0, itemRef1, itemRef2, itemRef3, itemRef4];
+
   return (
     <section id="why-us" style={{ background: BG, padding: "6rem 0", position: "relative", overflow: "hidden" }}>
       {/* Watermark */}
@@ -347,15 +355,15 @@ function WhyUsSection() {
             <em style={{ fontStyle: "italic", color: GOLD }}>Keep Coming Back</em>
           </h2>
           <p style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "0.9rem", color: "rgba(240,237,232,0.55)", lineHeight: 1.75, maxWidth: 460, borderLeft: `2px solid ${GOLD}`, paddingLeft: "1.25rem" }}>
-            "Precision cuts. Consistent results. Walk out confident every time."
+            &quot;Precision cuts. Consistent results. Walk out confident every time.&quot;
           </p>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2.5rem" }}>
           {reasons.map((r, i) => {
-            const itemRef = useFadeIn(i * 80);
+            // Use the pre-created ref from the array
             return (
-              <div key={i} ref={itemRef} className="fade-in gold-border-left">
+              <div key={i} ref={itemRefs[i]} className="fade-in gold-border-left">
                 <div style={{ ...labelStyle, fontSize: "0.58rem", color: "rgba(184,150,46,0.45)", marginBottom: "0.6rem" }}>{r.num}</div>
                 <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.25rem", color: WHITE, marginBottom: "0.5rem" }}>{r.title}</h3>
                 <p style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "0.85rem", color: "rgba(240,237,232,0.5)", lineHeight: 1.7 }}>{r.desc}</p>
@@ -367,6 +375,7 @@ function WhyUsSection() {
     </section>
   );
 }
+
 
 // ── Gallery Section ───────────────────────────────────────────────────────────
 function GallerySection() {
@@ -494,7 +503,7 @@ function BookingSection() {
                   Book Your Cut Now
                 </button>
                 <p style={{ fontFamily: FONT_BODY, fontSize: "0.72rem", color: "rgba(240,237,232,0.3)", textAlign: "center" }}>
-                  We'll confirm your booking within 1 hour.
+                  We&apos;ll confirm your booking within 1 hour.
                 </p>
               </form>
             ) : (
@@ -506,7 +515,7 @@ function BookingSection() {
                 </div>
                 <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.75rem", color: WHITE, marginBottom: "0.75rem" }}>Booking Request Sent</h3>
                 <p style={{ fontFamily: FONT_BODY, fontSize: "0.875rem", color: "rgba(240,237,232,0.55)", lineHeight: 1.7 }}>
-                  Thank you, {form.name}! We'll confirm your booking shortly. See you soon.
+                  Thank you, {form.name}! We&apos;ll confirm your booking shortly. See you soon.
                 </p>
               </div>
             )}
@@ -554,16 +563,6 @@ function LocationSection() {
         {/* Map */}
         <div ref={mapRef} className="fade-in" style={{ height: 420, border: `1px solid rgba(184,150,46,0.12)`, overflow: "hidden" }}>
           <MapView
-            initialCenter={{ lat: 49.8879, lng: -97.1384 }}
-            initialZoom={15}
-            className="w-full h-full"
-            onMapReady={(map) => {
-              new google.maps.marker.AdvancedMarkerElement({
-                position: { lat: 49.8879, lng: -97.1384 },
-                map,
-                title: "WMH Barber Shop — 612 Ellice Ave",
-              });
-            }}
           />
         </div>
       </div>
