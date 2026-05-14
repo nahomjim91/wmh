@@ -2,12 +2,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Stars } from "@/components/ui/Stars";
-import {
-  SKY, NAVY, CREAM, BEIGE2,
-  FONT_DISPLAY, FONT_BODY, labelStyle,
-  HERO_IMG,
-  scrollTo,
-} from "@/lib/constants";
+import { SKY, CREAM, BEIGE2, HERO_IMG, labelStyle, scrollTo } from "@/lib/constants";
 import {
   staggerHero, staggerFast,
   fadeUp, fadeUpSm, fadeUpDramatic,
@@ -16,41 +11,38 @@ import {
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "flex-end", overflow: "hidden" }}
-    >
-      {/* Background — cinematic zoom on mount */}
+    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden">
+
+      {/* Background — cinematic zoom */}
       <motion.div
-        style={{ position: "absolute", inset: 0, zIndex: 0 }}
+        className="absolute inset-0 z-0"
         initial={{ scale: 1.08 }}
         animate={{ scale: 1 }}
         transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <img
-          src={HERO_IMG}
-          alt="WMH Barber Shop"
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }}
-        />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(105deg, rgba(16,37,63,0.93) 0%, rgba(16,37,63,0.72) 45%, rgba(16,37,63,0.28) 100%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(16,37,63,0.97) 0%, rgba(16,37,63,0.3) 40%, transparent 70%)" }} />
+        <img src={HERO_IMG} alt="WMH Barber Shop" className="w-full h-full object-cover object-[center_20%]" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(105deg, rgba(16,37,63,0.93) 0%, rgba(16,37,63,0.72) 45%, rgba(16,37,63,0.28) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(16,37,63,0.97) 0%, rgba(16,37,63,0.3) 40%, transparent 70%)" }} />
       </motion.div>
 
       {/* Sky-blue top stripe */}
       <motion.div
-        style={{ position: "absolute", top: 0, left: 0, right: 0, height: 4, background: SKY, zIndex: 2, transformOrigin: "left" }}
+        className="absolute top-0 left-0 right-0 z-10 h-1"
+        style={{ background: SKY, transformOrigin: "left" }}
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       />
 
-      <div className="container" style={{ position: "relative", zIndex: 1, paddingBottom: "5rem", paddingTop: "9rem" }}>
-        <motion.div style={{ maxWidth: 620 }} variants={staggerHero} initial="hidden" animate="visible">
+      {/* Content */}
+      <div className="container relative z-10 pb-16 pt-32 md:pb-24 md:pt-40">
+        <motion.div className="max-w-xl" variants={staggerHero} initial="hidden" animate="visible">
 
           {/* Location label */}
-          <motion.div variants={fadeUpSm} style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.75rem" }}>
+          <motion.div variants={fadeUpSm} className="flex items-center gap-3 mb-7">
             <motion.span
-              style={{ width: "2.5rem", height: 2, background: SKY, display: "block", transformOrigin: "left" }}
+              className="block h-0.5 w-10"
+              style={{ background: SKY, transformOrigin: "left" }}
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -58,18 +50,17 @@ export function HeroSection() {
             <span style={{ ...labelStyle, color: BEIGE2 }}>Winnipeg, Manitoba · Est. WMH</span>
           </motion.div>
 
-          {/* H1 — line-by-line stagger */}
-          <motion.h1 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2.4rem, 5.5vw, 4.5rem)", lineHeight: 1.1, color: CREAM, marginBottom: "1.5rem", letterSpacing: "0.04em" }}>
+          {/* H1 — line by line stagger */}
+          <motion.h1
+            className="font-bold leading-tight mb-6 tracking-wide"
+            style={{ fontSize: "clamp(2.2rem, 5.5vw, 4.5rem)", fontFamily: "'Cinzel', serif", color: CREAM }}
+          >
             {[
               { text: "Winnipeg's Go-To Spot", color: CREAM },
-              { text: "for Clean Fades",       color: SKY,  italic: true },
+              { text: "for Clean Fades",       color: SKY, italic: true },
               { text: "& Sharp Cuts",           color: CREAM },
             ].map((line, i) => (
-              <motion.span
-                key={i}
-                variants={fadeUpDramatic}
-                style={{ display: "block", color: line.color, fontStyle: line.italic ? "italic" : "normal" }}
-              >
+              <motion.span key={i} variants={fadeUpDramatic} className="block" style={{ color: line.color, fontStyle: line.italic ? "italic" : "normal" }}>
                 {line.text}
               </motion.span>
             ))}
@@ -78,51 +69,44 @@ export function HeroSection() {
           {/* Sub-copy */}
           <motion.p
             variants={fadeUp}
-            style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "1rem", color: "rgba(245,240,181,0.75)", lineHeight: 1.75, marginBottom: "2.5rem", maxWidth: 460 }}
+            className="font-light text-base leading-relaxed mb-10 max-w-md"
+            style={{ color: "rgba(245,240,181,0.75)", fontFamily: "'Outfit', sans-serif" }}
           >
             Professional barbering with consistent results — every visit.
           </motion.p>
 
-          {/* CTAs */}
-          <motion.div variants={staggerFast} style={{ display: "flex", flexWrap: "wrap", gap: "0.875rem", alignItems: "center" }}>
+          {/* CTAs — stack on mobile, row on sm+ */}
+          <motion.div variants={staggerFast} className="flex flex-col sm:flex-row flex-wrap gap-3 items-stretch sm:items-center">
             <motion.button
               onClick={() => scrollTo("booking")}
-              className="btn-gold-solid"
-              style={{ fontSize: "0.7rem", padding: "1rem 2.25rem" }}
-              variants={fadeUp}
-              whileHover={hoverPop}
-              whileTap={tapPress}
+              className="btn-gold-solid text-[0.7rem] px-8 py-4 text-center"
+              variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
             >
               Book Your Cut Now
             </motion.button>
             <motion.a
               href="tel:+12048001234"
-              className="btn-gold"
-              style={{ fontSize: "0.7rem", padding: "1rem 2.25rem" }}
-              variants={fadeUp}
-              whileHover={hoverPop}
-              whileTap={tapPress}
+              className="btn-gold text-[0.7rem] px-8 py-4 text-center"
+              variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
             >
               Call Us
             </motion.a>
           </motion.div>
 
           {/* Rating */}
-          <motion.div variants={fadeUpSm} style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginTop: "2.5rem" }}>
+          <motion.div variants={fadeUpSm} className="flex items-center gap-3 mt-10">
             <Stars />
-            <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(245,240,181,0.5)" }}>
+            <span className="text-[0.82rem]" style={{ color: "rgba(245,240,181,0.5)", fontFamily: "'Outfit', sans-serif" }}>
               4.9 rating · 100+ happy clients in Winnipeg
             </span>
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — desktop only */}
       <motion.div
-        style={{ position: "absolute", bottom: "2rem", right: "2.5rem", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
+        className="absolute bottom-8 right-10 z-10 hidden md:flex flex-col items-center gap-2"
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
       >
         <span style={{ ...labelStyle, fontSize: "0.5rem", color: "rgba(245,240,181,0.35)", writingMode: "vertical-rl" }}>Scroll</span>
         <motion.div

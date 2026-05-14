@@ -1,5 +1,6 @@
 // components/sections/BookingSection.tsx
 "use client";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import {
@@ -16,11 +17,29 @@ import {
   hoverPop, tapPress, vpOnce,
 } from "@/lib/animations";
 
+const BREAKPOINT = 768;
+
 export function BookingSection() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= BREAKPOINT);
+    check();
+    window.addEventListener("resize", check, { passive: true });
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   return (
     <section id="booking" style={{ background: BG_CREAM, padding: "6rem 0" }}>
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "3.5rem", alignItems: "start" }} className="booking-grid">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: isDesktop ? "1fr 1fr" : "1fr",
+            gap: isDesktop ? "3.5rem" : "2.5rem",
+            alignItems: "start",
+          }}
+        >
 
           {/* ── Left ── */}
           <motion.div variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce}>
@@ -28,7 +47,15 @@ export function BookingSection() {
 
             <motion.h2
               variants={fadeUpDramatic}
-              style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.1, color: NAVY, marginTop: "0.875rem", marginBottom: "1.25rem" }}
+              style={{
+                fontFamily: FONT_DISPLAY,
+                fontWeight: 700,
+                fontSize: "clamp(2rem, 4vw, 3.2rem)",
+                lineHeight: 1.1,
+                color: NAVY,
+                marginTop: "0.875rem",
+                marginBottom: "1.25rem",
+              }}
             >
               Book Your Spot<br />
               <span style={{ color: SKY }}>in Seconds</span>
@@ -36,7 +63,15 @@ export function BookingSection() {
 
             <motion.p
               variants={fadeUp}
-              style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "0.9rem", color: "rgba(16,37,63,0.55)", lineHeight: 1.75, marginBottom: "1.75rem", maxWidth: 400 }}
+              style={{
+                fontFamily: FONT_BODY,
+                fontWeight: 300,
+                fontSize: "0.9rem",
+                color: "rgba(16,37,63,0.55)",
+                lineHeight: 1.75,
+                marginBottom: "1.75rem",
+                maxWidth: 400,
+              }}
             >
               We use Square Appointments for fast, easy online booking.
               Pick your service, choose a time, and you&apos;re confirmed — no back-and-forth needed.
@@ -65,9 +100,17 @@ export function BookingSection() {
             <motion.div
               variants={clipReveal}
               className="gallery-img"
-              style={{ height: 240, border: `1px solid rgba(73,197,246,0.2)`, overflow: "hidden" }}
+              style={{
+                height: isDesktop ? 240 : 200,
+                border: `1px solid rgba(73,197,246,0.2)`,
+                overflow: "hidden",
+              }}
             >
-              <img src={INTERIOR_IMG} alt="WMH Barber Shop interior" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img
+                src={INTERIOR_IMG}
+                alt="WMH Barber Shop interior"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(16,37,63,0.5), transparent)" }} />
             </motion.div>
           </motion.div>
@@ -78,11 +121,30 @@ export function BookingSection() {
             initial="hidden"
             whileInView="visible"
             viewport={vpOnce}
-            style={{ background: "rgba(255,255,255,0.5)", border: `1px solid rgba(73,197,246,0.2)`, padding: "2.5rem", backdropFilter: "blur(8px)", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "1.75rem" }}
+            style={{
+              background: "rgba(255,255,255,0.5)",
+              border: `1px solid rgba(73,197,246,0.2)`,
+              padding: isDesktop ? "2.5rem" : "1.75rem 1.25rem",
+              backdropFilter: "blur(8px)",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              gap: "1.75rem",
+            }}
           >
             {/* Square icon mark */}
             <motion.div
-              style={{ width: 56, height: 56, background: NAVY, borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+              style={{
+                width: 56,
+                height: 56,
+                background: NAVY,
+                borderRadius: 4,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
               initial={{ rotate: -8, scale: 0.8, opacity: 0 }}
               whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
               viewport={vpOnce}
@@ -111,7 +173,15 @@ export function BookingSection() {
               initial="hidden"
               whileInView="visible"
               viewport={vpOnce}
-              style={{ width: "100%", background: "rgba(73,197,246,0.08)", border: `1px solid rgba(73,197,246,0.18)`, padding: "1rem 1.25rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem 1rem" }}
+              style={{
+                width: "100%",
+                background: "rgba(73,197,246,0.08)",
+                border: `1px solid rgba(73,197,246,0.18)`,
+                padding: "1rem 1.25rem",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: "0.5rem 1rem",
+              }}
             >
               {HOURS_GRID.map(([day, hours], i) => (
                 <motion.div
@@ -134,7 +204,14 @@ export function BookingSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-gold-solid"
-              style={{ width: "100%", textAlign: "center", fontSize: "0.72rem", padding: "1.1rem", display: "block", textDecoration: "none" }}
+              style={{
+                width: "100%",
+                textAlign: "center",
+                fontSize: "0.72rem",
+                padding: "1.1rem",
+                display: "block",
+                textDecoration: "none",
+              }}
               whileHover={hoverPop}
               whileTap={tapPress}
             >
@@ -152,7 +229,14 @@ export function BookingSection() {
             <motion.a
               href="tel:+12048001234"
               className="btn-gold"
-              style={{ width: "100%", textAlign: "center", fontSize: "0.7rem", padding: "0.9rem", display: "block", textDecoration: "none" }}
+              style={{
+                width: "100%",
+                textAlign: "center",
+                fontSize: "0.7rem",
+                padding: "0.9rem",
+                display: "block",
+                textDecoration: "none",
+              }}
               whileHover={hoverPop}
               whileTap={tapPress}
             >
