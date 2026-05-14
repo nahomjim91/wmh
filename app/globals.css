@@ -1,10 +1,21 @@
 /*
- * WMH Barber Shop — Dark Luxury Minimalism
- * Design Philosophy: Zara/Bottega Veneta editorial aesthetic
- * Colors: Carbon black (#0D0D0D) | Champagne gold (#B8962E) | Warm white (#F0EDE8)
- * Typography: Cormorant Garamond (display) + Outfit (body) + Montserrat (labels/CTA)
- * Layout: Full-viewport chapter sections, extreme whitespace, gold left-border accents
- */
+|--------------------------------------------------------------------------
+| WMH BARBER SHOP — SIGNBOARD INSPIRED UI SYSTEM
+|--------------------------------------------------------------------------
+| Brand Direction:
+| - Vintage Barbershop
+| - Premium Masculine
+| - Bright Storefront Identity
+| - Inspired by Original WMH Signboard
+|
+| Main Colors:
+| Sky Blue / Cyan
+| Cream / Pale Yellow
+| Soft Beige / Warm Yellow
+|--------------------------------------------------------------------------
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -12,113 +23,206 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--gold);
-  --color-gold-dim: var(--gold-dim);
+
+  --color-sky: var(--sky-blue);
+  --color-cream: var(--cream);
+  --color-beige: var(--soft-beige);
+  --color-navy: var(--deep-navy);
 }
 
 :root {
-  --radius: 0.125rem;
-  --gold: #B8962E;
-  --gold-dim: #8a6e22;
-  --gold-light: #d4ae50;
-  --background: oklch(0.08 0.005 60);
-  --foreground: oklch(0.93 0.01 80);
-  --card: oklch(0.11 0.005 60);
-  --card-foreground: oklch(0.93 0.01 80);
-  --popover: oklch(0.11 0.005 60);
-  --popover-foreground: oklch(0.93 0.01 80);
-  --primary: oklch(0.65 0.12 75);
-  --primary-foreground: oklch(0.08 0.005 60);
-  --secondary: oklch(0.14 0.005 60);
-  --secondary-foreground: oklch(0.85 0.01 80);
-  --muted: oklch(0.16 0.005 60);
-  --muted-foreground: oklch(0.6 0.01 80);
-  --accent: oklch(0.65 0.12 75);
-  --accent-foreground: oklch(0.08 0.005 60);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.65 0.12 75);
-  --sidebar: oklch(0.08 0.005 60);
-  --sidebar-foreground: oklch(0.93 0.01 80);
-  --sidebar-primary: oklch(0.65 0.12 75);
-  --sidebar-primary-foreground: oklch(0.08 0.005 60);
-  --sidebar-accent: oklch(0.14 0.005 60);
-  --sidebar-accent-foreground: oklch(0.93 0.01 80);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.65 0.12 75);
+
+  --radius: 0.15rem;
+
+  /*
+  |--------------------------------------------------------------------------
+  | WMH SIGNBOARD COLORS
+  |--------------------------------------------------------------------------
+  */
+
+  --sky-blue: #49C5F6;
+  --cyan-blue: #36B7F3;
+
+  --cream: #F5F0B5;
+  --light-yellow: #EFE3A2;
+
+  --soft-beige: #EAD9A3;
+  --warm-yellow: #DCC37A;
+
+  --deep-navy: #10253F;
+  --dark-text: #1A1A1A;
+
+  /*
+  |--------------------------------------------------------------------------
+  | SYSTEM COLORS
+  |--------------------------------------------------------------------------
+  */
+
+  --background: #F5F0B5;
+  --foreground: #10253F;
+
+  --card: rgba(255,255,255,0.42);
+  --card-foreground: #10253F;
+
+  --popover: rgba(255,255,255,0.82);
+  --popover-foreground: #10253F;
+
+  --primary: #49C5F6;
+  --primary-foreground: #10253F;
+
+  --secondary: #EAD9A3;
+  --secondary-foreground: #10253F;
+
+  --accent: #DCC37A;
+  --accent-foreground: #10253F;
+
+  --muted: rgba(16,37,63,0.05);
+  --muted-foreground: rgba(16,37,63,0.65);
+
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+
+  --border: rgba(16,37,63,0.08);
+  --input: rgba(255,255,255,0.5);
+
+  --ring: #49C5F6;
+
+  /*
+  |--------------------------------------------------------------------------
+  | SIDEBAR
+  |--------------------------------------------------------------------------
+  */
+
+  --sidebar: #F5F0B5;
+  --sidebar-foreground: #10253F;
+
+  --sidebar-primary: #49C5F6;
+  --sidebar-primary-foreground: #10253F;
+
+  --sidebar-accent: #EFE3A2;
+  --sidebar-accent-foreground: #10253F;
+
+  --sidebar-border: rgba(16,37,63,0.08);
+  --sidebar-ring: #49C5F6;
 }
 
 @layer base {
+
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     scroll-behavior: smooth;
   }
+
   body {
+
     @apply bg-background text-foreground;
-    background-color: #0D0D0D;
-    color: #F0EDE8;
+
+    background:
+      linear-gradient(
+        90deg,
+        #49C5F6 0%,
+        #6FD3F8 20%,
+        #F5F0B5 52%,
+        #EFE3A2 72%,
+        #EAD9A3 100%
+      );
+
+    background-attachment: fixed;
+
+    color: #10253F;
+
     font-family: 'Outfit', sans-serif;
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+
+    font-family: 'Cinzel', serif;
+
+    letter-spacing: 0.03em;
+
+    color: #10253F;
+  }
+
+  ::selection {
+    background: #49C5F6;
+    color: #10253F;
+  }
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
   [type="submit"]:not(:disabled),
   [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
+  a[href] {
     @apply cursor-pointer;
-  }
-  h1, h2, h3 {
-    font-family: 'Cormorant Garamond', serif;
   }
 }
 
 @layer components {
+
+  /*
+  |--------------------------------------------------------------------------
+  | CONTAINER
+  |--------------------------------------------------------------------------
+  */
+
   .container {
+
     width: 100%;
+
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-  }
 
-  .flex {
-    min-height: 0;
-    min-width: 0;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   @media (min-width: 640px) {
+
     .container {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -126,223 +230,478 @@
   }
 
   @media (min-width: 1024px) {
+
     .container {
       padding-left: 3rem;
       padding-right: 3rem;
-      max-width: 1400px;
+      max-width: 1440px;
     }
   }
 
-  /* Gold accent left border */
-  .gold-border-left {
-    border-left: 2px solid #B8962E;
-    padding-left: 1.25rem;
-  }
+  /*
+  |--------------------------------------------------------------------------
+  | TYPOGRAPHY
+  |--------------------------------------------------------------------------
+  */
 
-  /* Gold CTA button */
-  .btn-gold {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    background: transparent;
-    border: 1px solid #B8962E;
-    color: #B8962E;
-    padding: 0.875rem 2.25rem;
-    position: relative;
-    overflow: hidden;
-    transition: color 0.4s ease;
-    display: inline-block;
-    text-decoration: none;
-  }
+  .wmh-title {
 
-  .btn-gold::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: #B8962E;
-    transform: translateX(-100%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: -1;
-  }
+    font-family: 'Cinzel', serif;
 
-  .btn-gold:hover {
-    color: #0D0D0D;
-  }
-
-  .btn-gold:hover::before {
-    transform: translateX(0);
-  }
-
-  /* Gold solid CTA button */
-  .btn-gold-solid {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    background: #B8962E;
-    border: 1px solid #B8962E;
-    color: #0D0D0D;
-    padding: 0.875rem 2.25rem;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.4s ease;
-    display: inline-block;
-    text-decoration: none;
-  }
-
-  .btn-gold-solid:hover {
-    background: transparent;
-    color: #B8962E;
-  }
-
-  /* Section number label */
-  .section-num {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #B8962E;
-  }
-
-  /* Section heading */
-  .section-heading {
-    font-family: 'Cormorant Garamond', serif;
     font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+
+    color: #10253F;
+  }
+
+  .wmh-subtitle {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.24em;
+
+    text-transform: uppercase;
+
+    color: #10253F;
+  }
+
+  .section-num {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 0.68rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.25em;
+
+    text-transform: uppercase;
+
+    color: #10253F;
+  }
+
+  .section-heading {
+
+    font-family: 'Cinzel', serif;
+
+    font-weight: 700;
+
     line-height: 1.1;
-    color: #F0EDE8;
+
+    color: #10253F;
   }
 
-  /* Fade-in animation */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+  /*
+  |--------------------------------------------------------------------------
+  | CARDS
+  |--------------------------------------------------------------------------
+  */
+
+  .wmh-card {
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255,255,255,0.45),
+        rgba(234,217,163,0.35)
+      );
+
+    border:
+      1px solid rgba(16,37,63,0.08);
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+      0 10px 40px rgba(0,0,0,0.05);
   }
 
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Gold divider line */
-  .gold-divider {
-    width: 3rem;
-    height: 1px;
-    background: #B8962E;
-    display: block;
-  }
-
-  /* Review card */
   .review-card {
-    background: #141414;
-    border: 1px solid rgba(184, 150, 46, 0.15);
-    padding: 1.75rem;
+
+    background:
+      linear-gradient(
+        145deg,
+        rgba(255,255,255,0.55),
+        rgba(245,240,181,0.45)
+      );
+
+    border:
+      1px solid rgba(16,37,63,0.06);
+
+    padding: 2rem;
+
     position: relative;
+
+    overflow: hidden;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.04);
   }
 
   .review-card::before {
+
     content: '"';
-    font-family: 'Cormorant Garamond', serif;
+
+    font-family: 'Cinzel', serif;
+
     font-size: 5rem;
-    color: rgba(184, 150, 46, 0.12);
+
+    color:
+      rgba(16,37,63,0.08);
+
     position: absolute;
-    top: -0.5rem;
+
+    top: -0.8rem;
     left: 1rem;
+
     line-height: 1;
   }
 
-  /* Service item */
+  /*
+  |--------------------------------------------------------------------------
+  | BUTTONS
+  |--------------------------------------------------------------------------
+  */
+
+  .btn-gold {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    background: #10253F;
+
+    border: 1px solid #10253F;
+
+    color: #F5F0B5;
+
+    padding: 0.95rem 2.5rem;
+
+    transition: all 0.35s ease;
+
+    position: relative;
+
+    overflow: hidden;
+  }
+
+  .btn-gold:hover {
+
+    background: #49C5F6;
+
+    border-color: #49C5F6;
+
+    color: #10253F;
+
+    box-shadow:
+      0 0 30px rgba(73,197,246,0.22);
+  }
+
+  .btn-gold-solid {
+
+    font-family: 'Montserrat', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    background: #49C5F6;
+
+    border: 1px solid #49C5F6;
+
+    color: #10253F;
+
+    padding: 0.95rem 2.5rem;
+
+    transition: all 0.35s ease;
+  }
+
+  .btn-gold-solid:hover {
+
+    background: #10253F;
+
+    color: #F5F0B5;
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | SERVICES
+  |--------------------------------------------------------------------------
+  */
+
   .service-item {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 1.25rem 0;
+
+    border-bottom:
+      1px solid rgba(16,37,63,0.08);
+
+    padding: 1.5rem 0;
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
-    transition: color 0.3s ease;
+
+    transition:
+      transform 0.3s ease,
+      color 0.3s ease;
   }
 
   .service-item:hover {
-    color: #B8962E;
+
+    color: #10253F;
+
+    transform: translateX(6px);
   }
 
-  /* Gallery image hover */
+  /*
+  |--------------------------------------------------------------------------
+  | GOLD BORDER
+  |--------------------------------------------------------------------------
+  */
+
+  .gold-border-left {
+
+    border-left: 2px solid #49C5F6;
+
+    padding-left: 1.5rem;
+  }
+
+  .gold-divider {
+
+    width: 4rem;
+
+    height: 1px;
+
+    background: #49C5F6;
+
+    display: block;
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | GALLERY
+  |--------------------------------------------------------------------------
+  */
+
   .gallery-img {
+
     overflow: hidden;
+
     position: relative;
   }
 
   .gallery-img img {
-    transition: transform 0.6s ease;
+
     width: 100%;
     height: 100%;
+
     object-fit: cover;
+
+    transition:
+      transform 0.7s ease,
+      opacity 0.4s ease;
   }
 
   .gallery-img:hover img {
-    transform: scale(1.05);
+
+    transform: scale(1.06);
+
+    opacity: 0.94;
   }
 
-  /* Sticky nav */
+  /*
+  |--------------------------------------------------------------------------
+  | NAVBAR
+  |--------------------------------------------------------------------------
+  */
+
   .sticky-nav {
+
     position: fixed;
+
     top: 0;
     left: 0;
     right: 0;
+
     z-index: 100;
-    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+
+    transition:
+      background 0.4s ease,
+      backdrop-filter 0.4s ease;
   }
 
   .sticky-nav.scrolled {
-    background: rgba(13, 13, 13, 0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(184, 150, 46, 0.12);
+
+    background:
+      rgba(245,240,181,0.82);
+
+    backdrop-filter: blur(14px);
+
+    border-bottom:
+      1px solid rgba(16,37,63,0.08);
   }
 
-  /* Form input */
-  .form-input {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #F0EDE8;
-    padding: 0.875rem 1rem;
+  /*
+  |--------------------------------------------------------------------------
+  | HERO OVERLAY
+  |--------------------------------------------------------------------------
+  */
+
+  .hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+      linear-gradient(
+        to right,
+        rgba(16,37,63,0.78),
+        rgba(16,37,63,0.45),
+        rgba(16,37,63,0.2)
+      );
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | FORMS
+  |--------------------------------------------------------------------------
+  */
+
+  .form-input,
+  .form-select {
+
+    background:
+      rgba(255,255,255,0.55);
+
+    border:
+      1px solid rgba(16,37,63,0.08);
+
+    color: #10253F;
+
+    padding: 0.95rem 1rem;
+
     font-family: 'Outfit', sans-serif;
-    font-size: 0.9rem;
+
+    font-size: 0.92rem;
+
     width: 100%;
+
     outline: none;
-    transition: border-color 0.3s ease;
+
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease;
   }
 
-  .form-input:focus {
-    border-color: #B8962E;
+  .form-input:focus,
+  .form-select:focus {
+
+    border-color: #49C5F6;
+
+    background:
+      rgba(255,255,255,0.75);
   }
 
   .form-input::placeholder {
-    color: rgba(240, 237, 232, 0.35);
-  }
 
-  .form-select {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #F0EDE8;
-    padding: 0.875rem 1rem;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.9rem;
-    width: 100%;
-    outline: none;
-    transition: border-color 0.3s ease;
-    appearance: none;
-    cursor: pointer;
-  }
-
-  .form-select:focus {
-    border-color: #B8962E;
+    color:
+      rgba(16,37,63,0.45);
   }
 
   .form-select option {
-    background: #141414;
-    color: #F0EDE8;
+
+    background: #F5F0B5;
+
+    color: #10253F;
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | ANIMATIONS
+  |--------------------------------------------------------------------------
+  */
+
+  .fade-in {
+
+    opacity: 0;
+
+    transform: translateY(24px);
+
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | UTILITIES
+  |--------------------------------------------------------------------------
+  */
+
+  .luxury-border {
+
+    border:
+      1px solid rgba(16,37,63,0.08);
+  }
+
+  .luxury-shadow {
+
+    box-shadow:
+      0 10px 40px rgba(0,0,0,0.08);
+  }
+
+  .glass-light {
+
+    background:
+      rgba(255,255,255,0.42);
+
+    backdrop-filter: blur(12px);
+
+    border:
+      1px solid rgba(255,255,255,0.35);
+  }
+
+  .text-gold {
+    color: #10253F;
+  }
+
+  .text-cream {
+    color: #F5F0B5;
+  }
+
+  .bg-navy {
+    background: #10253F;
+  }
+
+  .bg-gold {
+    background: #49C5F6;
+  }
+
+  .bg-cream {
+    background: #F5F0B5;
   }
 }
