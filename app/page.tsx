@@ -1,63 +1,52 @@
-"use client";
-import { ThemeProvider } from "@/contexts/ThemeContext";
-import { Nav } from "@/components/layout/Nav";
-import { Footer } from "@/components/layout/Footer";
-import { StickyCTABar } from "@/components/layout/StickyCTABar";
-import { HeroSection } from "@/components/sections/HeroSection";
+// app/page.tsx
+import { Nav }                from "@/components/layout/Nav";
+import { Footer }             from "@/components/layout/Footer";
+import { StickyCTABar }       from "@/components/layout/StickyCTABar";
+import { HeroSection }        from "@/components/sections/HeroSection";
 import { SocialProofSection } from "@/components/sections/SocialProofSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { WhyUsSection } from "@/components/sections/WhyUsSection";
-import { GallerySection } from "@/components/sections/GallerySection";
-import { BookingSection } from "@/components/sections/BookingSection";
-import { LocationSection } from "@/components/sections/LocationSection";
-import { FinalCTASection } from "@/components/sections/FinalCTASection";
-import { CREAM } from "@/lib/constants";
- 
-// ── Global CSS ────────────────────────────────────────────────────────────────
-// Fonts + responsive layout helpers that can't live in Tailwind/CSS modules
+import { ServicesSection }    from "@/components/sections/ServicesSection";
+import { WhyUsSection }       from "@/components/sections/WhyUsSection";
+import { GallerySection }     from "@/components/sections/GallerySection";
+import { BookingSection }     from "@/components/sections/BookingSection";
+import { LocationSection }    from "@/components/sections/LocationSection";
+import { FinalCTASection }    from "@/components/sections/FinalCTASection";
+import { CREAM }              from "@/lib/constants";
+
 const globalCSS = `
   @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap');
- 
-  @media (min-width: 768px) {
-    .hidden-mobile        { display: flex !important; }
-    .show-mobile          { display: none !important; }
-    .gallery-grid-desktop { display: grid !important; }
-    .gallery-grid-mobile  { display: none !important; }
-    .sticky-cta-bar       { display: none !important; }
-  }
-  @media (max-width: 767px) {
-    .hidden-mobile        { display: none !important; }
-    .show-mobile          { display: flex !important; }
-    .gallery-grid-desktop { display: none !important; }
-    .gallery-grid-mobile  { display: grid !important; }
-    .sticky-cta-bar       { display: flex !important; }
+
+  /*
+    Root overflow fix — prevents ANY fixed/absolute child from
+    causing horizontal scroll on mobile. Add to layout.tsx if
+    you have one, otherwise keep it here.
+  */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 `;
 
-function App() {
+export default function Home() {
   return (
-    <ThemeProvider defaultTheme="dark">
-      <div style={{ background: CREAM, minHeight: "100vh" }}>
-              <style>{globalCSS}</style>
+    // ✅ overflow-x-hidden on the root div as a second layer of protection
+    <div className="min-h-screen overflow-x-hidden" style={{ background: CREAM }}>
+      <style>{globalCSS}</style>
 
-        <Nav />
+      <Nav />
 
-        <main>
-          <HeroSection />
-          <SocialProofSection />
-          <ServicesSection />
-          <WhyUsSection />
-          <GallerySection />
-          <BookingSection />
-          <LocationSection />
-          <FinalCTASection />
-        </main>
+      <main className="overflow-x-hidden">
+        <HeroSection />
+        <SocialProofSection />
+        <ServicesSection />
+        <WhyUsSection />
+        <GallerySection />
+        <BookingSection />
+        <LocationSection />
+        <FinalCTASection />
+      </main>
 
-        <Footer />
-        <StickyCTABar />
-      </div>
-    </ThemeProvider>
+      <Footer />
+      <StickyCTABar />
+    </div>
   );
 }
-
-export default App;

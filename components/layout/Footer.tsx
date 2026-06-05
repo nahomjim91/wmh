@@ -2,53 +2,66 @@
 "use client";
 import { motion } from "framer-motion";
 import { Stars } from "@/components/ui/Stars";
-import {
-  SKY, NAVY, CREAM,
-  FONT_DISPLAY, FONT_BODY, labelStyle,
-  FOOTER_NAV_LINKS,
-  scrollTo,
-} from "@/lib/constants";
+import { SKY, NAVY, CREAM, FONT_BODY, FONT_LABEL, FOOTER_NAV_LINKS, scrollTo } from "@/lib/constants";
 import { fadeIn, fadeUp, staggerSlow, vpOnce } from "@/lib/animations";
 
 export function Footer() {
   return (
     <motion.footer
-      style={{ background: NAVY, borderTop: `3px solid ${SKY}`, padding: "3rem 0 2rem" }}
+      className="pt-12 pb-8"
+      style={{ background: NAVY, borderTop: `3px solid ${SKY}` }}
       variants={fadeIn}
       initial="hidden"
       whileInView="visible"
       viewport={vpOnce}
     >
       <div className="container">
+
+        {/* 3-col grid — stacked mobile, 3 col md+ */}
         <motion.div
           variants={staggerSlow}
           initial="hidden"
           whileInView="visible"
           viewport={vpOnce}
-          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "2.5rem", marginBottom: "2.5rem" }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10"
         >
           {/* Brand */}
           <motion.div variants={fadeUp}>
-            <div style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.6rem", color: CREAM, letterSpacing: "0.08em", marginBottom: "0.2rem" }}>
+            <div
+              className="font-bold tracking-widest text-2xl mb-1"
+              style={{ fontFamily: "'Cinzel', serif", color: CREAM }}
+            >
               WMH
             </div>
-            <div style={{ ...labelStyle, fontSize: "0.5rem", letterSpacing: "0.3em", color: SKY, marginBottom: "1rem" }}>
+            <div
+              className="font-semibold tracking-[0.3em] uppercase text-xs mb-4"
+              style={{ fontFamily: FONT_LABEL, color: SKY }}
+            >
               Barber Shop
             </div>
-            <p style={{ fontFamily: FONT_BODY, fontSize: "0.78rem", color: "rgba(245,240,181,0.4)", lineHeight: 1.65 }}>
+            <p
+              className="text-sm leading-relaxed"
+              style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.4)" }}
+            >
               Precision cuts. Consistent results.<br />Walk out confident every time.
             </p>
           </motion.div>
 
           {/* Navigate */}
           <motion.div variants={fadeUp}>
-            <div style={{ ...labelStyle, fontSize: "0.58rem", color: SKY, marginBottom: "1rem" }}>Navigate</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+            <div
+              className="font-semibold tracking-widest uppercase text-xs mb-5"
+              style={{ fontFamily: FONT_LABEL, color: SKY }}
+            >
+              Navigate
+            </div>
+            <div className="flex flex-col gap-3">
               {FOOTER_NAV_LINKS.map(([label, id]) => (
                 <motion.button
                   key={id}
                   onClick={() => scrollTo(id)}
-                  style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(245,240,181,0.45)", textAlign: "left", background: "none", border: "none" }}
+                  className="text-left bg-transparent border-none cursor-pointer text-sm"
+                  style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}
                   whileHover={{ x: 4, color: SKY }}
                   transition={{ duration: 0.2 }}
                 >
@@ -60,25 +73,40 @@ export function Footer() {
 
           {/* Contact */}
           <motion.div variants={fadeUp}>
-            <div style={{ ...labelStyle, fontSize: "0.58rem", color: SKY, marginBottom: "1rem" }}>Contact</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-              <a href="tel:+12048001234" style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(245,240,181,0.45)", textDecoration: "none" }}>
+            <div
+              className="font-semibold tracking-widest uppercase text-xs mb-5"
+              style={{ fontFamily: FONT_LABEL, color: SKY }}
+            >
+              Contact
+            </div>
+            <div className="flex flex-col gap-3">
+              <a
+                href="tel:+12048001234"
+                className="text-sm no-underline"
+                style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}
+              >
                 +1 (204) 800-1234
               </a>
-              <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(245,240,181,0.45)" }}>612 Ellice Ave, Winnipeg</span>
-              <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(245,240,181,0.45)" }}>Mon–Sat: 9am–7pm</span>
+              <span className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}>
+                612 Ellice Ave, Winnipeg
+              </span>
+              <span className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}>
+                Mon–Sat: 9am–7pm
+              </span>
             </div>
           </motion.div>
         </motion.div>
 
         {/* Bottom bar */}
-        <div style={{ borderTop: "1px solid rgba(73,197,246,0.15)", paddingTop: "1.5rem", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-          <span style={{ fontFamily: FONT_BODY, fontSize: "0.72rem", color: "rgba(245,240,181,0.25)" }}>
+        <div className="border-t border-[#49C5F6]/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <span className="text-xs" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}>
             © {new Date().getFullYear()} WMH Barber Shop. All rights reserved.
           </span>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+          <div className="flex items-center gap-2">
             <Stars count={5} />
-            <span style={{ fontFamily: FONT_BODY, fontSize: "0.72rem", color: "rgba(245,240,181,0.25)" }}>4.9 on Google</span>
+            <span className="text-xs" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}>
+              4.9 on Google
+            </span>
           </div>
         </div>
       </div>

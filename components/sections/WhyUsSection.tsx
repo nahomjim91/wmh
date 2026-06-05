@@ -2,25 +2,17 @@
 "use client";
 import { motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import {
-  SKY, NAVY, BG_CREAM,
-  FONT_DISPLAY, FONT_BODY, labelStyle,
-  REASONS,
-} from "@/lib/constants";
-import {
-  staggerSlow,
-  fadeUp, fadeUpDramatic,
-  lineExpandY,
-  hoverLift, vpOnce,
-} from "@/lib/animations";
+import { SKY, NAVY, BG_CREAM, FONT_DISPLAY, FONT_BODY, FONT_LABEL, REASONS } from "@/lib/constants";
+import { staggerSlow, fadeUp, fadeUpDramatic, lineExpandY, hoverLift, vpOnce } from "@/lib/animations";
 
 export function WhyUsSection() {
   return (
-    <section id="why-us" style={{ background: BG_CREAM, padding: "6rem 0", position: "relative", overflow: "hidden" }}>
+    <section id="why-us" className="py-24 md:py-32 relative overflow-hidden" style={{ background: BG_CREAM }}>
 
       {/* WMH watermark */}
       <motion.div
-        style={{ position: "absolute", top: "50%", left: "50%", fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(5rem, 16vw, 16rem)", color: "rgba(73,197,246,0.06)", whiteSpace: "nowrap", pointerEvents: "none", userSelect: "none", zIndex: 0 }}
+        className="absolute top-1/2 left-1/2 pointer-events-none select-none z-0 font-bold whitespace-nowrap text-[8rem] md:text-[14rem] lg:text-[18rem]"
+        style={{ fontFamily: FONT_DISPLAY, color: "rgba(73,197,246,0.06)" }}
         initial={{ opacity: 0, x: "-50%", y: "-50%" }}
         whileInView={{ opacity: 1, x: "-50%", y: "-50%" }}
         viewport={vpOnce}
@@ -29,44 +21,58 @@ export function WhyUsSection() {
         WMH
       </motion.div>
 
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+      <div className="container relative z-10">
 
         {/* Header */}
-        <motion.div variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce} style={{ marginBottom: "3.5rem" }}>
+        <motion.div variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce} className="mb-16">
           <SectionLabel>IV — Why Choose Us</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
-            style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.1, color: NAVY, marginTop: "0.875rem", marginBottom: "1rem" }}
+            className="font-bold leading-tight mt-3 mb-5 text-4xl md:text-5xl"
+            style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
           >
             Why Clients<br />
             <span style={{ color: SKY }}>Keep Coming Back</span>
           </motion.h2>
           <motion.p
             variants={fadeUp}
-            style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "0.9rem", color: "rgba(16,37,63,0.55)", lineHeight: 1.75, maxWidth: 460, borderLeft: `3px solid ${SKY}`, paddingLeft: "1.25rem" }}
+            className="font-light text-base leading-relaxed max-w-md pl-5"
+            style={{ fontFamily: FONT_BODY, color: "rgba(16,37,63,0.55)", borderLeft: `3px solid ${SKY}` }}
           >
             &quot;Precision cuts. Consistent results. Walk out confident every time.&quot;
           </motion.p>
         </motion.div>
 
-        {/* Cards */}
+        {/* Cards — 1 col → 2 col sm → 3 col lg */}
         <motion.div
-          variants={staggerSlow}
-          initial="hidden"
-          whileInView="visible"
-          viewport={vpOnce}
-          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "2.5rem" }}
+          variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12"
         >
           {REASONS.map((r, i) => (
-            <motion.div key={i} variants={fadeUp} whileHover={hoverLift} style={{ position: "relative", paddingLeft: "1.5rem" }}>
-              {/* Animated left border */}
+            <motion.div key={i} variants={fadeUp} whileHover={hoverLift} className="relative pl-6">
               <motion.span
                 variants={lineExpandY}
-                style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 2, background: SKY, transformOrigin: "top", display: "block" }}
+                className="absolute left-0 top-0 bottom-0 w-0.5 block"
+                style={{ background: SKY, transformOrigin: "top" }}
               />
-              <div style={{ ...labelStyle, fontSize: "0.58rem", color: "rgba(73,197,246,0.6)", marginBottom: "0.6rem" }}>{r.num}</div>
-              <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.15rem", color: NAVY, marginBottom: "0.5rem" }}>{r.title}</h3>
-              <p style={{ fontFamily: FONT_BODY, fontWeight: 300, fontSize: "0.85rem", color: "rgba(16,37,63,0.5)", lineHeight: 1.7 }}>{r.desc}</p>
+              <div
+                className="font-semibold tracking-widest uppercase text-xs mb-3"
+                style={{ fontFamily: FONT_LABEL, color: "rgba(73,197,246,0.6)" }}
+              >
+                {r.num}
+              </div>
+              <h3
+                className="font-bold text-xl mb-3"
+                style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+              >
+                {r.title}
+              </h3>
+              <p
+                className="font-light text-base leading-relaxed"
+                style={{ fontFamily: FONT_BODY, color: "rgba(16,37,63,0.5)" }}
+              >
+                {r.desc}
+              </p>
             </motion.div>
           ))}
         </motion.div>

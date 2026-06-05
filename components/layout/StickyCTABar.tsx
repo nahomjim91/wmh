@@ -2,7 +2,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SKY, NAVY, labelStyle, scrollTo } from "@/lib/constants";
+import { SKY, NAVY, FONT_LABEL, scrollTo } from "@/lib/constants";
 import { hoverPop, tapPress } from "@/lib/animations";
 
 export function StickyCTABar() {
@@ -18,15 +18,9 @@ export function StickyCTABar() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="sticky-cta-bar"
-          style={{
-            position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 99,
-            background: "rgba(16,37,63,0.97)",
-            borderTop: `2px solid ${SKY}`,
-            padding: "0.75rem 1.25rem",
-            display: "flex",
-            gap: "0.75rem",
-          }}
+          // Only show on mobile — hidden md+
+          className="fixed w-full bottom-0 left-0 right-0 z-50 flex md:hidden gap-3 px-5 py-3"
+          style={{ background: "rgba(16,37,63,0.97)", borderTop: `2px solid ${SKY}` }}
           initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
@@ -34,7 +28,12 @@ export function StickyCTABar() {
         >
           <motion.a
             href="tel:+12048001234"
-            style={{ flex: 1, ...labelStyle, fontSize: "0.62rem", border: `1px solid ${SKY}`, color: SKY, padding: "0.75rem", textAlign: "center", textDecoration: "none" }}
+            className="flex-1 text-center font-semibold tracking-widest uppercase text-sm py-3 border no-underline"
+            style={{
+              fontFamily: FONT_LABEL,
+              color: SKY,
+              borderColor: SKY,
+            }}
             whileHover={hoverPop}
             whileTap={tapPress}
           >
@@ -42,7 +41,12 @@ export function StickyCTABar() {
           </motion.a>
           <motion.button
             onClick={() => scrollTo("booking")}
-            style={{ flex: 2, ...labelStyle, fontSize: "0.62rem", background: SKY, color: NAVY, padding: "0.75rem", border: "none" }}
+            className="flex-2 font-semibold tracking-widest uppercase text-sm py-3 border-none cursor-pointer"
+            style={{
+              fontFamily: FONT_LABEL,
+              background: SKY,
+              color: NAVY,
+            }}
             whileHover={hoverPop}
             whileTap={tapPress}
           >

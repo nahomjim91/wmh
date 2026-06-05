@@ -1,7 +1,7 @@
 // components/ui/SectionLabel.tsx
 "use client";
 import { motion } from "framer-motion";
-import { SKY, labelStyle } from "@/lib/constants";
+import { SKY, FONT_LABEL } from "@/lib/constants";
 import { staggerContainer, lineExpand, fadeUpSm, vpOnce } from "@/lib/animations";
 
 interface SectionLabelProps {
@@ -15,19 +15,18 @@ export function SectionLabel({ children }: SectionLabelProps) {
       initial="hidden"
       whileInView="visible"
       viewport={vpOnce}
-      style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}
+      className="flex items-center gap-3 mb-3"
     >
       <motion.span
         variants={lineExpand}
-        style={{
-          width: "2rem",
-          height: 2,
-          background: SKY,
-          display: "block",
-          transformOrigin: "left",
-        }}
+        className="block h-0.5 w-8 shrink-0"
+        style={{ background: SKY, transformOrigin: "left" }}
       />
-      <motion.span variants={fadeUpSm} style={labelStyle}>
+      <motion.span
+        variants={fadeUpSm}
+        className="font-semibold tracking-widest uppercase text-xs"
+        style={{ fontFamily: FONT_LABEL, color: "#10253F" }}
+      >
         {children}
       </motion.span>
     </motion.div>
