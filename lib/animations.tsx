@@ -7,7 +7,7 @@
  *   <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} />
  */
 
-import { Variants, Transition } from "framer-motion";
+import { Variants, Transition , TargetAndTransition } from "framer-motion";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SHARED TRANSITIONS
@@ -187,9 +187,13 @@ export const hoverPop = {
 };
 
 /** Gentle scale — for gallery images */
-export const hoverScaleImg = {
+
+export const hoverScaleImg: TargetAndTransition = {
   scale: 1.06,
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  transition: {
+    duration: 0.6,
+    ease: [0.22, 1, 0.36, 1],
+  },
 };
 
 /** Press down — tap feedback */
