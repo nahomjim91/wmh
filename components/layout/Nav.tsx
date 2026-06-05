@@ -102,7 +102,7 @@ export function Nav() {
           animate="visible"
         >
           <motion.a
-            href="tel:+12048001234"
+            href="tel:+12045053672"
             className="btn-gold text-xs px-5 py-2.5 whitespace-nowrap"
             variants={fadeUpSm}
             whileHover={hoverPop}
@@ -191,7 +191,7 @@ export function Nav() {
               {/* CTAs */}
               <div className="flex flex-col gap-3 w-full">
                 <motion.a
-                  href="tel:+12048001234"
+                  href="tel:+12045053672"
                   className="btn-gold text-sm py-3 text-center w-full block"
                   whileHover={hoverPop}
                   whileTap={tapPress}

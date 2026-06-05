@@ -27,7 +27,7 @@ export function StickyCTABar() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.a
-            href="tel:+12048001234"
+            href="tel:+12045053672"
             className="flex-1 text-center font-semibold tracking-widest uppercase text-sm py-3 border no-underline"
             style={{
               fontFamily: FONT_LABEL,

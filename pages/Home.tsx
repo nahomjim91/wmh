@@ -111,7 +111,7 @@ function Nav() {
 
         {/* Desktop CTAs */}
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }} className="hidden-mobile">
-          <a href="tel:+12048001234" className="btn-gold" style={{ padding: "0.55rem 1.4rem", fontSize: "0.62rem" }}>Call Now</a>
+          <a href="tel:+12045053672" className="btn-gold" style={{ padding: "0.55rem 1.4rem", fontSize: "0.62rem" }}>Call Now</a>
           <button onClick={() => scrollTo("booking")} className="btn-gold-solid" style={{ padding: "0.55rem 1.4rem", fontSize: "0.62rem" }}>Book Your Cut</button>
         </div>
 
@@ -135,7 +135,7 @@ function Nav() {
               <button key={id} onClick={() => scrollTo(id)} style={{ ...labelStyle, fontSize: "0.7rem", color: WHITE, textAlign: "left", background: "none", border: "none" }}>{label}</button>
             ))}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "0.5rem" }}>
-              <a href="tel:+12048001234" className="btn-gold" style={{ textAlign: "center", padding: "0.8rem", fontSize: "0.65rem" }}>Call Now</a>
+              <a href="tel:+12045053672" className="btn-gold" style={{ textAlign: "center", padding: "0.8rem", fontSize: "0.65rem" }}>Call Now</a>
               <button onClick={() => scrollTo("booking")} className="btn-gold-solid" style={{ padding: "0.8rem", fontSize: "0.65rem", width: "100%" }}>Book Your Cut Now</button>
             </div>
           </div>
@@ -677,7 +677,7 @@ function StickyCTABar() {
       transform: visible ? "translateY(0)" : "translateY(100%)",
       transition: "transform 0.4s ease",
     }}>
-      <a href="tel:+12048001234" style={{ flex: 1, ...labelStyle, fontSize: "0.62rem", border: `1px solid ${GOLD}`, color: GOLD, padding: "0.75rem", textAlign: "center", textDecoration: "none" }}>
+      <a href="tel:+12045053672" style={{ flex: 1, ...labelStyle, fontSize: "0.62rem", border: `1px solid ${GOLD}`, color: GOLD, padding: "0.75rem", textAlign: "center", textDecoration: "none" }}>
         Call Now
       </a>
       <button onClick={() => scrollTo("booking")} style={{ flex: 2, ...labelStyle, fontSize: "0.62rem", background: GOLD, color: BG, padding: "0.75rem", border: "none" }}>
