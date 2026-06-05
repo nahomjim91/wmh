@@ -2,7 +2,15 @@
 "use client";
 import { motion } from "framer-motion";
 import { Stars } from "@/components/ui/Stars";
-import { SKY, NAVY, CREAM, FONT_BODY, FONT_LABEL, FOOTER_NAV_LINKS, scrollTo } from "@/lib/constants";
+import {
+  SKY,
+  NAVY,
+  CREAM,
+  FONT_BODY,
+  FONT_LABEL,
+  FOOTER_NAV_LINKS,
+  scrollTo,
+} from "@/lib/constants";
 import { fadeIn, fadeUp, staggerSlow, vpOnce } from "@/lib/animations";
 
 export function Footer() {
@@ -16,7 +24,6 @@ export function Footer() {
       viewport={vpOnce}
     >
       <div className="container">
-
         {/* 3-col grid — stacked mobile, 3 col md+ */}
         <motion.div
           variants={staggerSlow}
@@ -43,7 +50,9 @@ export function Footer() {
               className="text-sm leading-relaxed"
               style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.4)" }}
             >
-              Precision cuts. Consistent results.<br />Walk out confident every time.
+              Precision cuts. Consistent results.
+              <br />
+              Walk out confident every time.
             </p>
           </motion.div>
 
@@ -61,7 +70,10 @@ export function Footer() {
                   key={id}
                   onClick={() => scrollTo(id)}
                   className="text-left bg-transparent border-none cursor-pointer text-sm"
-                  style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}
+                  style={{
+                    fontFamily: FONT_BODY,
+                    color: "rgba(245,240,181,0.45)",
+                  }}
                   whileHover={{ x: 4, color: SKY }}
                   transition={{ duration: 0.2 }}
                 >
@@ -83,14 +95,29 @@ export function Footer() {
               <a
                 href="tel:+12048001234"
                 className="text-sm no-underline"
-                style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}
+                style={{
+                  fontFamily: FONT_BODY,
+                  color: "rgba(245,240,181,0.45)",
+                }}
               >
                 +1 (204) 800-1234
               </a>
-              <span className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}>
+              <span
+                className="text-sm"
+                style={{
+                  fontFamily: FONT_BODY,
+                  color: "rgba(245,240,181,0.45)",
+                }}
+              >
                 612 Ellice Ave, Winnipeg
               </span>
-              <span className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.45)" }}>
+              <span
+                className="text-sm"
+                style={{
+                  fontFamily: FONT_BODY,
+                  color: "rgba(245,240,181,0.45)",
+                }}
+              >
                 Mon–Sat: 9am–7pm
               </span>
             </div>
@@ -98,16 +125,45 @@ export function Footer() {
         </motion.div>
 
         {/* Bottom bar */}
-        <div className="border-t border-[#49C5F6]/15 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <span className="text-xs" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}>
-            © {new Date().getFullYear()} WMH Barber Shop. All rights reserved.
-          </span>
-          <div className="flex items-center gap-2">
-            <Stars count={5} />
-            <span className="text-xs" style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}>
-              4.9 on Google
+        <div className="border-t border-[#49C5F6]/15 pt-6 mb-15 md:mb-0 flex flex-col sm:flex-row justify-between items-center text-[rgba(245,240,181,0.25)] gap-4 text-xs">
+          <div className="flex flex-col sm:flex-row justify-between items-center">
+            <span
+              className="text-xs"
+              style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}
+            >
+              © {new Date().getFullYear()} WMH Barber Shop. All rights reserved.
             </span>
+            <div className="flex items-center gap-2">
+              <Stars count={5} />
+              <span
+                className="text-xs"
+                style={{
+                  fontFamily: FONT_BODY,
+                  color: "rgba(245,240,181,0.25)",
+                }}
+              >
+                4.9 on Google
+              </span>
+            </div>
           </div>
+          <motion.p
+            className=" p-0 md:pl-20 flex justify-center items-center "
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 }}
+          >
+            Developed by&nbsp;
+            <motion.a
+              href="https://selihom.vercel.app/"
+              className="text-accent hover:text-accent hover:underline transition-colors cursor-pointer md:mr-20"
+              whileHover={{ scale: 1.05 }}
+              title="Visit Selihom Gile's portfolio"
+              aria-label="Visit Selihom Gile's portfolio"
+            >
+              Selihom G.
+            </motion.a>
+          </motion.p>
         </div>
       </div>
     </motion.footer>
