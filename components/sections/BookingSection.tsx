@@ -2,7 +2,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { SKY, NAVY, BG_CREAM, FONT_DISPLAY, FONT_BODY, FONT_LABEL, INTERIOR_IMG, HOURS_GRID, SQUARE_BOOKING_URL } from "@/lib/constants";
+import { SKY, NAVY, BG_CREAM, FONT_BODY, FONT_LABEL, INTERIOR_IMG, HOURS_GRID, SQUARE_BOOKING_URL } from "@/lib/constants";
 import {
   staggerSlow, staggerFast,
   fadeUp, fadeUpDramatic,

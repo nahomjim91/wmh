@@ -1,0 +1,10 @@
+# WMH Barber Shop — robots.txt
+User-agent: *
+Allow: /
+
+# Block Next.js internals from indexing
+Disallow: /_next/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://wmhbarbershop.ca/sitemap.xml

@@ -1,0 +1,26 @@
+{
+  "name": "WMH Barber Shop",
+  "short_name": "WMH",
+  "description": "Professional haircuts, fades, and grooming in Winnipeg.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10253F",
+  "theme_color": "#10253F",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
