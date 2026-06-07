@@ -178,7 +178,7 @@ function HeroSection() {
             <button onClick={() => scrollTo("booking")} className="btn-gold-solid" style={{ fontSize: "0.7rem", padding: "1rem 2.25rem" }}>
               Book Your Cut Now
             </button>
-            <a href="tel:+12048001234" className="btn-gold" style={{ fontSize: "0.7rem", padding: "1rem 2.25rem" }}>
+            <a href="tel:+12045053672" className="btn-gold" style={{ fontSize: "0.7rem", padding: "1rem 2.25rem" }}>
               Call Us
             </a>
           </div>
@@ -552,7 +552,7 @@ function LocationSection() {
                 <div style={{ ...labelStyle, fontSize: "0.55rem", color: "rgba(184,150,46,0.55)", marginBottom: "0.4rem" }}>{item.label}</div>
                 {item.lines.map((line, j) => (
                   <div key={j} style={{ fontFamily: FONT_BODY, fontSize: j === 0 ? "0.9rem" : "0.82rem", color: j === 0 ? WHITE : "rgba(240,237,232,0.5)" }}>
-                    {item.label === "Phone" && j === 0 ? <a href="tel:+12048001234" style={{ color: WHITE, textDecoration: "none" }}>{line}</a> : line}
+                    {item.label === "Phone" && j === 0 ? <a href="tel:+12045053672" style={{ color: WHITE, textDecoration: "none" }}>{line}</a> : line}
                   </div>
                 ))}
               </div>
@@ -596,7 +596,7 @@ function FinalCTASection() {
             <button onClick={() => scrollTo("booking")} className="btn-gold-solid" style={{ fontSize: "0.72rem", padding: "1.1rem 3rem" }}>
               Book Your Cut Now
             </button>
-            <a href="tel:+12048001234" className="btn-gold" style={{ fontSize: "0.72rem", padding: "1.1rem 3rem" }}>
+            <a href="tel:+12045053672" className="btn-gold" style={{ fontSize: "0.72rem", padding: "1.1rem 3rem" }}>
               Call +1 (204) 800-1234
             </a>
           </div>
@@ -637,7 +637,7 @@ function Footer() {
           <div>
             <div style={{ ...labelStyle, fontSize: "0.58rem", color: GOLD, marginBottom: "1rem" }}>Contact</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-              <a href="tel:+12048001234" style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.4)", textDecoration: "none" }}>+1 (204) 800-1234</a>
+              <a href="tel:+12045053672" style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.4)", textDecoration: "none" }}>+1 (204) 800-1234</a>
               <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.4)" }}>612 Ellice Ave, Winnipeg</span>
               <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.4)" }}>Mon–Sat: 9am–7pm</span>
             </div>

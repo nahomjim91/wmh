@@ -13,12 +13,27 @@ import {
 
 export function LocationSection() {
   return (
-    <section id="location" className="py-24 md:py-32" style={{ background: BG_BEIGE }}>
+    <section
+      id="location"
+      aria-label="WMH Barber Shop location, hours, and contact information"
+      className="py-24 md:py-32"
+      style={{ background: BG_BEIGE }}
+      // ✅ itemScope — marks entire section as the BarberShop entity
+      itemScope
+      itemType="https://schema.org/BarberShop"
+    >
+      {/* Hidden machine-readable name — ties microdata to the business */}
+      <meta itemProp="name" content="WMH Barber Shop" />
+      <meta itemProp="url" content="https://wmhbarbershop.ca" />
+
       <div className="container">
 
         {/* Header */}
         <motion.div
-          variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce}
+          variants={staggerSlow}
+          initial="hidden"
+          whileInView="visible"
+          viewport={vpOnce}
           className="mb-14"
         >
           <SectionLabel>VII — Location</SectionLabel>
@@ -31,7 +46,7 @@ export function LocationSection() {
             <span style={{ color: SKY }}>in Winnipeg</span>
           </motion.h2>
 
-          {/* Info cards — 1 col mobile → 2 col sm → 4 col lg */}
+          {/* Info cards — 1 col → 2 col sm → 4 col lg */}
           <motion.div
             variants={staggerFast}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
@@ -46,6 +61,7 @@ export function LocationSection() {
                 {/* Animated left border */}
                 <motion.span
                   variants={lineExpandY}
+                  aria-hidden="true"
                   className="absolute left-0 top-0 bottom-0 w-0.5 block"
                   style={{ background: SKY, transformOrigin: "top" }}
                 />
@@ -64,12 +80,56 @@ export function LocationSection() {
                       color: j === 0 ? NAVY : "rgba(16,37,63,0.5)",
                     }}
                   >
-                    {item.label === "Phone" && j === 0 ? (
-                      <a href="tel:+12048001234" className="no-underline" style={{ color: NAVY }}>
+                    {/* ✅ Address microdata */}
+                    {item.label === "Address" && j === 0 && (
+                      <span
+                        itemProp="address"
+                        itemScope
+                        itemType="https://schema.org/PostalAddress"
+                      >
+                        <span itemProp="streetAddress">{line}</span>
+                      </span>
+                    )}
+                    {item.label === "Address" && j === 1 && (
+                      <span>
+                        <span itemProp="addressLocality">Winnipeg</span>,{" "}
+                        <span itemProp="addressRegion">MB</span>
+                      </span>
+                    )}
+                    {/* ✅ Phone — correct number, itemProp, aria-label */}
+                    {item.label === "Phone" && j === 0 && (
+                      <a
+                        href="tel:+12045053672"
+                        aria-label="Call WMH Barber Shop at (204) 505-3672"
+                        className="no-underline hover:underline transition-all"
+                        style={{ color: NAVY }}
+                        itemProp="telephone"
+                      >
                         {line}
                       </a>
-                    ) : (
-                      line
+                    )}
+                    {/* Hours microdata */}
+                    {item.label === "Hours" && j === 0 && (
+                      <span
+                        itemProp="openingHours"
+                        content="Mo-Sa 10:00-21:00"
+                      >
+                        {line}
+                      </span>
+                    )}
+                    {item.label === "Hours" && j === 1 && (
+                      <span
+                        itemProp="openingHours"
+                        content="Su 12:00-20:30"
+                      >
+                        {line}
+                      </span>
+                    )}
+                    {/* Default rendering for Transit + non-special lines */}
+                    {item.label !== "Phone" &&
+                     item.label !== "Address" &&
+                     item.label !== "Hours" && (
+                      <span>{line}</span>
                     )}
                   </div>
                 ))}
@@ -86,6 +146,9 @@ export function LocationSection() {
           viewport={vpOnce}
           className="h-96 md:h-[420px] overflow-hidden"
           style={{ border: `1px solid rgba(73,197,246,0.25)` }}
+          // ✅ aria-label on map container for screen readers
+          aria-label="Map showing WMH Barber Shop at 612 Ellice Ave, Winnipeg"
+          itemProp="hasMap"
         >
           <MapView />
         </motion.div>

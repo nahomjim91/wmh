@@ -164,7 +164,7 @@ export default function NotFound() {
             </motion.div>
             <motion.div variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}>
               <a
-                href="tel:+12048001234"
+                href="tel:+12045053672"
                 className="btn-gold text-sm px-10 py-4 block text-center w-full sm:w-auto"
                 style={{ color: CREAM, borderColor: "rgba(245,240,181,0.35)" }}
               >

@@ -11,8 +11,12 @@ import {
 
 export function HeroSection() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden">
-
+    // ✅ aria-label identifies this landmark to Google + screen readers
+    <section
+      id="hero"
+      aria-label="WMH Barber Shop — Winnipeg's premier barber"
+      className="relative min-h-screen flex items-end overflow-hidden"
+    >
       {/* Background — cinematic zoom */}
       <motion.div
         className="absolute inset-0 z-0"
@@ -20,10 +24,13 @@ export function HeroSection() {
         animate={{ scale: 1 }}
         transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
       >
+        {/* ✅ Descriptive alt text — Google Image Search indexes this */}
         <img
           src={HERO_IMG}
-          alt="WMH Barber Shop"
+          alt="WMH Barber Shop interior — professional barbershop at 612 Ellice Ave, Winnipeg"
           className="w-full h-full object-cover object-[center_20%]"
+          // ✅ fetchpriority="high" on hero image — LCP improvement
+          fetchPriority="high"
         />
         <div className="absolute inset-0"
           style={{ background: "linear-gradient(105deg, rgba(16,37,63,0.93) 0%, rgba(16,37,63,0.72) 45%, rgba(16,37,63,0.28) 100%)" }}
@@ -42,7 +49,6 @@ export function HeroSection() {
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       />
 
-      {/* Content */}
       <div className="container relative z-10 pb-20 pt-36 md:pb-28 md:pt-44">
         <motion.div className="max-w-xl" variants={staggerHero} initial="hidden" animate="visible">
 
@@ -63,7 +69,7 @@ export function HeroSection() {
             </span>
           </motion.div>
 
-          {/* H1 — line by line */}
+          {/* ✅ Semantic h1 — visible, keyword-rich, used by Google for ranking */}
           <motion.h1
             className="font-bold leading-tight mb-8 tracking-wide text-4xl md:text-5xl lg:text-6xl"
             style={{ fontFamily: "'Cinzel', serif", color: CREAM }}
@@ -97,13 +103,16 @@ export function HeroSection() {
           <motion.div variants={staggerFast} className="flex flex-col sm:flex-row gap-3">
             <motion.button
               onClick={() => scrollTo("booking")}
+              aria-label="Book an appointment at WMH Barber Shop"
               className="btn-gold-solid text-sm px-8 py-4 text-center"
               variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
             >
               Book Your Cut Now
             </motion.button>
+            {/* ✅ Correct phone number */}
             <motion.a
-              href="tel:+12048001234"
+              href="tel:+12045053672"
+              aria-label="Call WMH Barber Shop at (204) 505-3672"
               className="btn-gold text-sm px-8 py-4 text-center"
               variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
             >
@@ -111,14 +120,14 @@ export function HeroSection() {
             </motion.a>
           </motion.div>
 
-          {/* Rating */}
+          {/* ✅ Rating updated to match real 4.8 from Google Business Profile */}
           <motion.div variants={fadeUpSm} className="flex items-center gap-3 mt-10">
             <Stars />
             <span
               className="text-sm"
               style={{ color: "rgba(245,240,181,0.5)", fontFamily: "'Outfit', sans-serif" }}
             >
-              4.9 rating · 100+ happy clients in Winnipeg
+              4.8 rating · 150+ happy clients in Winnipeg
             </span>
           </motion.div>
         </motion.div>
@@ -126,6 +135,7 @@ export function HeroSection() {
 
       {/* Scroll indicator — desktop only */}
       <motion.div
+        aria-hidden="true"
         className="absolute bottom-8 right-10 z-10 hidden md:flex flex-col items-center gap-2"
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
       >

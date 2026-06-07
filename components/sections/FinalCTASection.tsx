@@ -1,7 +1,12 @@
 // components/sections/FinalCTASection.tsx
 "use client";
 import { motion } from "framer-motion";
-import { SKY, CREAM, BEIGE2, BG_CREAM, FONT_BODY, FONT_LABEL, BEARD_IMG, scrollTo } from "@/lib/constants";
+import {
+  SKY, CREAM, BEIGE2, BG_CREAM,
+  FONT_BODY, FONT_LABEL,
+  BEARD_IMG,
+  scrollTo,
+} from "@/lib/constants";
 import {
   staggerHero, staggerFast,
   fadeUp, fadeUpSm, fadeUpDramatic,
@@ -12,15 +17,19 @@ export function FinalCTASection() {
   return (
     <section
       id="final-cta"
+      aria-label="Book your appointment at WMH Barber Shop"
       className="relative py-32 md:py-44 overflow-hidden"
       style={{ background: BG_CREAM }}
     >
-      {/* Background image */}
-      <div className="absolute inset-0 z-0">
+      {/* Background image — decorative, empty alt */}
+      <div className="absolute inset-0 z-0" aria-hidden="true">
         <motion.img
           src={BEARD_IMG}
+          // ✅ empty alt="" — purely decorative background image
           alt=""
+          role="presentation"
           className="w-full h-full object-cover object-top"
+          loading="lazy"
           initial={{ scale: 1.06 }}
           whileInView={{ scale: 1 }}
           viewport={vpOnce}
@@ -40,13 +49,18 @@ export function FinalCTASection() {
 
       {/* Content */}
       <div className="container relative z-10 text-center">
-        <motion.div variants={staggerHero} initial="hidden" whileInView="visible" viewport={vpOnce}>
-
+        <motion.div
+          variants={staggerHero}
+          initial="hidden"
+          whileInView="visible"
+          viewport={vpOnce}
+        >
           {/* Section label */}
           <motion.span
             variants={fadeUpSm}
             className="block font-semibold tracking-widest uppercase text-xs mb-6"
             style={{ fontFamily: FONT_LABEL, color: BEIGE2 }}
+            aria-hidden="true"
           >
             VIII — Ready?
           </motion.span>
@@ -60,7 +74,12 @@ export function FinalCTASection() {
               { text: "Ready for Your", color: CREAM },
               { text: "Best Cut?",      color: SKY },
             ].map((line, i) => (
-              <motion.span key={i} variants={fadeUpDramatic} className="block" style={{ color: line.color }}>
+              <motion.span
+                key={i}
+                variants={fadeUpDramatic}
+                className="block"
+                style={{ color: line.color }}
+              >
                 {line.text}
               </motion.span>
             ))}
@@ -75,25 +94,32 @@ export function FinalCTASection() {
             Walk in or book now — leave looking sharp.
           </motion.p>
 
-          {/* CTAs — stacked on mobile, row on sm+ */}
+          {/* CTAs */}
           <motion.div
             variants={staggerFast}
             className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center"
           >
             <motion.button
               onClick={() => scrollTo("booking")}
+              aria-label="Scroll to booking section to book your cut"
               className="btn-gold-solid text-sm px-12 py-4"
-              variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
+              variants={fadeUp}
+              whileHover={hoverPop}
+              whileTap={tapPress}
             >
               Book Your Cut Now
             </motion.button>
+            {/* ✅ Correct phone number */}
             <motion.a
-              href="tel:+12048001234"
+              href="tel:+12045053672"
+              aria-label="Call WMH Barber Shop at (204) 505-3672"
               className="btn-gold text-sm px-12 py-4 text-center"
               style={{ color: CREAM, borderColor: "rgba(245,240,181,0.5)" }}
-              variants={fadeUp} whileHover={hoverPop} whileTap={tapPress}
+              variants={fadeUp}
+              whileHover={hoverPop}
+              whileTap={tapPress}
             >
-              Call +1 (204) 800-1234
+              Call +1 (204) 505-3672
             </motion.a>
           </motion.div>
         </motion.div>

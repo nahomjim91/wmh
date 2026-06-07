@@ -7,7 +7,12 @@ import { staggerSlow, staggerFast, fadeUp, fadeUpDramatic, scaleIn, slideInLeft,
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-24 md:py-32" style={{ background: BG_BEIGE }}>
+    <section
+      id="services"
+      aria-label="Barbershop services and pricing"
+      className="py-24 md:py-32"
+      style={{ background: BG_BEIGE }}
+    >
       <div className="container">
 
         {/* Header */}
@@ -34,45 +39,71 @@ export function ServicesSection() {
             style={{ border: `1.5px solid ${SKY}`, background: "rgba(73,197,246,0.1)" }}
           >
             <span className="block w-2 h-2 rounded-full" style={{ background: SKY }} />
-            <span
-              className="font-semibold tracking-widest uppercase text-xs"
-              style={{ fontFamily: FONT_LABEL, color: NAVY }}
-            >
+            <span className="font-semibold tracking-widest uppercase text-xs" style={{ fontFamily: FONT_LABEL, color: NAVY }}>
               Walk-ins Welcome
             </span>
           </motion.div>
         </motion.div>
 
-        {/* Service rows — 1 col mobile, 2 col lg */}
+        {/* ✅ Semantic <ul>/<li> for service list — Google understands list structure
+            and can extract service names + prices for rich results */}
         <motion.div variants={staggerFast} initial="hidden" whileInView="visible" viewport={vpOnce}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16">
+          <ul
+            className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 list-none m-0 p-0"
+            aria-label="List of barbershop services and prices"
+            // ✅ itemScope — marks this as a service catalog for Google
+            itemScope
+            itemType="https://schema.org/ItemList"
+          >
             {SERVICES.map((s, i) => (
-              <motion.div
+              <li
                 key={i}
-                className="service-item"
-                variants={slideInLeft}
-                whileHover={{ x: 8, transition: { duration: 0.25 } }}
+                itemProp="itemListElement"
+                itemScope
+                itemType="https://schema.org/ListItem"
               >
-                <div>
-                  <div className="font-semibold text-lg mb-1" style={{ fontFamily: FONT_DISPLAY, color: NAVY }}>{s.name}</div>
-                  <div className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(16,37,63,0.45)" }}>{s.desc}</div>
-                </div>
-                <motion.span
-                  className="font-bold text-sm whitespace-nowrap ml-4"
-                  style={{ fontFamily: FONT_LABEL, color: SKY }}
-                  whileHover={{ scale: 1.1 }}
+                <meta itemProp="position" content={String(i + 1)} />
+                <motion.div
+                  className="service-item"
+                  variants={slideInLeft}
+                  whileHover={{ x: 8, transition: { duration: 0.25 } }}
                 >
-                  {s.price}
-                </motion.span>
-              </motion.div>
+                  <div>
+                    {/* ✅ itemProp="name" — Google indexes service names */}
+                    <div
+                      className="font-semibold text-lg mb-1"
+                      style={{ fontFamily: FONT_DISPLAY, color: NAVY }}
+                      itemProp="name"
+                    >
+                      {s.name}
+                    </div>
+                    <div className="text-sm" style={{ fontFamily: FONT_BODY, color: "rgba(16,37,63,0.45)" }}>
+                      {s.desc}
+                    </div>
+                  </div>
+                  {/* ✅ itemProp="offers" — Google can surface price in search */}
+                  <motion.span
+                    className="font-bold text-sm whitespace-nowrap ml-4"
+                    style={{ fontFamily: FONT_LABEL, color: SKY }}
+                    itemProp="offers"
+                    itemScope
+                    itemType="https://schema.org/Offer"
+                    whileHover={{ scale: 1.1 }}
+                  >
+                    <span itemProp="price" content={s.price.replace("From $", "")}>{s.price}</span>
+                    <meta itemProp="priceCurrency" content="CAD" />
+                  </motion.span>
+                </motion.div>
+              </li>
             ))}
-          </div>
+          </ul>
         </motion.div>
 
         {/* CTA */}
         <motion.div className="text-center pt-14" variants={fadeUp} initial="hidden" whileInView="visible" viewport={vpOnce}>
           <motion.button
             onClick={() => scrollTo("booking")}
+            aria-label="Book a haircut appointment at WMH Barber Shop"
             className="btn-gold-solid text-sm px-10 py-4"
             whileHover={hoverPop} whileTap={tapPress}
           >

@@ -5,7 +5,6 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SKY, NAVY, BG_BEIGE, GALLERY_IMGS } from "@/lib/constants";
 import { staggerSlow, staggerFast, fadeUpDramatic, scaleIn, scaleInDramatic, hoverScaleImg, vpOnce } from "@/lib/animations";
 
-// ✅ Explicit type — pos is optional, no `as const` inference conflict
 type GridItem = {
   col: string;
   row: string;
@@ -23,7 +22,12 @@ const DESKTOP_GRID: GridItem[] = [
 
 export function GallerySection() {
   return (
-    <section id="gallery" className="py-24 md:py-32" style={{ background: BG_BEIGE }}>
+    <section
+      id="gallery"
+      aria-label="Gallery of WMH Barber Shop haircuts and results"
+      className="py-24 md:py-32"
+      style={{ background: BG_BEIGE }}
+    >
       <div className="container">
 
         {/* Header */}
@@ -39,7 +43,7 @@ export function GallerySection() {
           </motion.h2>
         </motion.div>
 
-        {/* Desktop grid — hidden on mobile */}
+        {/* Desktop grid */}
         <motion.div
           className="hidden md:grid gap-2.5"
           style={{ gridTemplateColumns: "repeat(12, 1fr)", gridTemplateRows: "280px 280px" }}
@@ -47,6 +51,9 @@ export function GallerySection() {
           initial="hidden"
           whileInView="visible"
           viewport={vpOnce}
+          // ✅ role="list" so screen readers announce the image gallery
+          role="list"
+          aria-label="Haircut gallery photos"
         >
           {DESKTOP_GRID.map(({ col, row, idx, pos }, i) => (
             <motion.div
@@ -55,33 +62,45 @@ export function GallerySection() {
               style={{ gridColumn: col, gridRow: row }}
               variants={scaleInDramatic}
               whileHover={{ scale: 1.02, transition: { duration: 0.5 } }}
+              role="listitem"
             >
               <motion.img
                 src={GALLERY_IMGS[idx].src}
+                // ✅ Descriptive alt already in constants — Google Image Search indexes these
                 alt={GALLERY_IMGS[idx].alt}
                 className="w-full h-full object-cover"
-                // ✅ pos is now safely optional — falls back to "center"
                 style={{ objectPosition: pos ?? "center" }}
+                // ✅ loading="lazy" — all gallery images below fold should lazy load
+                loading="lazy"
                 whileHover={hoverScaleImg}
               />
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Mobile grid — 2 col, shown only on mobile */}
+        {/* Mobile grid */}
         <motion.div
           className="grid md:hidden grid-cols-2 gap-2.5"
           variants={staggerFast}
           initial="hidden"
           whileInView="visible"
           viewport={vpOnce}
+          role="list"
+          aria-label="Haircut gallery photos"
         >
           {GALLERY_IMGS.map((img, i) => (
-            <motion.div key={i} className="overflow-hidden gallery-img h-44" variants={scaleIn}>
+            <motion.div
+              key={i}
+              className="overflow-hidden gallery-img h-44"
+              variants={scaleIn}
+              role="listitem"
+            >
               <motion.img
                 src={img.src}
                 alt={img.alt}
                 className="w-full h-full object-cover"
+                // ✅ lazy load all gallery images
+                loading="lazy"
                 whileHover={hoverScaleImg}
               />
             </motion.div>
