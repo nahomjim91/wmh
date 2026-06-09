@@ -39,8 +39,8 @@ export function WhyUsSection() {
           <SectionLabel>IV — Why Choose Us</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
-            className="font-bold leading-tight mt-3 mb-5 text-4xl md:text-5xl"
-            style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+            className="font-display leading-tight mt-3 mb-5 text-4xl md:text-5xl"
+            style={{ color: NAVY }}
           >
             Why Clients<br />
             <span style={{ color: SKY }}>Keep Coming Back</span>
@@ -87,8 +87,8 @@ export function WhyUsSection() {
               </div>
               {/* ✅ h3 — proper heading hierarchy: page h1 → section h2 → card h3 */}
               <h3
-                className="font-bold text-xl mb-3"
-                style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+                className="font-display  text-xl mb-3"
+                style={{ color: NAVY }}
               >
                 {r.title}
               </h3>

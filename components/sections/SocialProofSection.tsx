@@ -25,8 +25,8 @@ export function SocialProofSection() {
           <SectionLabel>II — Social Proof</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
-            className="font-bold leading-tight text-4xl md:text-5xl"
-            style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+            className="font-display leading-tight text-4xl md:text-5xl"
+            style={{ color: NAVY }}
           >
             Trusted by 150+ Clients<br />
             <span style={{ color: SKY }}>in Winnipeg</span>
@@ -34,7 +34,7 @@ export function SocialProofSection() {
           {/* ✅ Rating corrected to 4.8 to match Google Business Profile + JSON-LD schema */}
           <motion.div variants={fadeUp} className="flex items-center gap-3 mt-1">
             <Stars />
-            <span className="font-bold text-2xl" style={{ fontFamily: "'Cinzel', serif", color: SKY }}>4.8</span>
+            <span className="font-display text-2xl" style={{ color: SKY }}>4.8</span>
             <span className="text-base" style={{ fontFamily: FONT_BODY, color: "rgba(16,37,63,0.5)" }}>/ 5.0 on Google Reviews</span>
           </motion.div>
         </motion.div>

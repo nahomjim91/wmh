@@ -39,8 +39,8 @@ export function LocationSection() {
           <SectionLabel>VII — Location</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
-            className="font-bold leading-tight mt-3 mb-10 text-4xl md:text-5xl"
-            style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+            className="font-display leading-tight mt-3 mb-10 text-4xl md:text-5xl"
+            style={{ color: NAVY }}
           >
             Visit Us<br />
             <span style={{ color: SKY }}>in Winnipeg</span>

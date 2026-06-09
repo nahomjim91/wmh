@@ -33,8 +33,8 @@ export function BookingSection() {
 
             <motion.h2
               variants={fadeUpDramatic}
-              className="font-bold leading-tight mt-3 mb-6 text-4xl md:text-5xl"
-              style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+              className="font-display leading-tight mt-3 mb-6 text-4xl md:text-5xl"
+              style={{ color: NAVY }}
             >
               Book Your Spot<br />
               <span style={{ color: SKY }}>in Seconds</span>
@@ -130,8 +130,8 @@ export function BookingSection() {
             {/* Heading */}
             <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={vpOnce}>
               <h3
-                className="font-bold text-2xl mb-3"
-                style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+                className="font-display text-2xl mb-3"
+                style={{ color: NAVY }}
               >
                 Online Booking
               </h3>

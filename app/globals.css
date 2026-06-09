@@ -15,7 +15,7 @@
 |--------------------------------------------------------------------------
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+/* @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"); */
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -23,11 +23,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: var(--font-algerian);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -64,7 +65,6 @@
 }
 
 :root {
-
   --radius: 0.15rem;
 
   /*
@@ -73,17 +73,17 @@
   |--------------------------------------------------------------------------
   */
 
-  --sky-blue: #49C5F6;
-  --cyan-blue: #36B7F3;
+  --sky-blue: #49c5f6;
+  --cyan-blue: #36b7f3;
 
-  --cream: #F5F0B5;
-  --light-yellow: #EFE3A2;
+  --cream: #f5f0b5;
+  --light-yellow: #efe3a2;
 
-  --soft-beige: #EAD9A3;
-  --warm-yellow: #DCC37A;
+  --soft-beige: #ead9a3;
+  --warm-yellow: #dcc37a;
 
-  --deep-navy: #10253F;
-  --dark-text: #1A1A1A;
+  --deep-navy: #10253f;
+  --dark-text: #1a1a1a;
 
   /*
   |--------------------------------------------------------------------------
@@ -91,34 +91,34 @@
   |--------------------------------------------------------------------------
   */
 
-  --background: #F5F0B5;
-  --foreground: #10253F;
+  --background: #f5f0b5;
+  --foreground: #10253f;
 
-  --card: rgba(255,255,255,0.42);
-  --card-foreground: #10253F;
+  --card: rgba(255, 255, 255, 0.42);
+  --card-foreground: #10253f;
 
-  --popover: rgba(255,255,255,0.82);
-  --popover-foreground: #10253F;
+  --popover: rgba(255, 255, 255, 0.82);
+  --popover-foreground: #10253f;
 
-  --primary: #49C5F6;
-  --primary-foreground: #10253F;
+  --primary: #49c5f6;
+  --primary-foreground: #10253f;
 
-  --secondary: #EAD9A3;
-  --secondary-foreground: #10253F;
+  --secondary: #ead9a3;
+  --secondary-foreground: #10253f;
 
-  --accent: #DCC37A;
-  --accent-foreground: #10253F;
+  --accent: #dcc37a;
+  --accent-foreground: #10253f;
 
-  --muted: rgba(16,37,63,0.05);
-  --muted-foreground: rgba(16,37,63,0.65);
+  --muted: rgba(16, 37, 63, 0.05);
+  --muted-foreground: rgba(16, 37, 63, 0.65);
 
   --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
 
-  --border: rgba(16,37,63,0.08);
-  --input: rgba(255,255,255,0.5);
+  --border: rgba(16, 37, 63, 0.08);
+  --input: rgba(255, 255, 255, 0.5);
 
-  --ring: #49C5F6;
+  --ring: #49c5f6;
 
   /*
   |--------------------------------------------------------------------------
@@ -126,21 +126,20 @@
   |--------------------------------------------------------------------------
   */
 
-  --sidebar: #F5F0B5;
-  --sidebar-foreground: #10253F;
+  --sidebar: #f5f0b5;
+  --sidebar-foreground: #10253f;
 
-  --sidebar-primary: #49C5F6;
-  --sidebar-primary-foreground: #10253F;
+  --sidebar-primary: #49c5f6;
+  --sidebar-primary-foreground: #10253f;
 
-  --sidebar-accent: #EFE3A2;
-  --sidebar-accent-foreground: #10253F;
+  --sidebar-accent: #efe3a2;
+  --sidebar-accent-foreground: #10253f;
 
-  --sidebar-border: rgba(16,37,63,0.08);
-  --sidebar-ring: #49C5F6;
+  --sidebar-border: rgba(16, 37, 63, 0.08);
+  --sidebar-ring: #49c5f6;
 }
 
 @layer base {
-
   * {
     @apply border-border outline-ring/50;
   }
@@ -150,27 +149,28 @@
   }
 
   body {
-
     @apply bg-background text-foreground;
 
-    background:
-      linear-gradient(
-        90deg,
-        #49C5F6 0%,
-        #6FD3F8 20%,
-        #F5F0B5 52%,
-        #EFE3A2 72%,
-        #EAD9A3 100%
-      );
+    background: linear-gradient(
+      90deg,
+      #49c5f6 0%,
+      #6fd3f8 20%,
+      #f5f0b5 52%,
+      #efe3a2 72%,
+      #ead9a3 100%
+    );
 
     background-attachment: fixed;
 
-    color: #10253F;
+    color: #10253f;
 
-    font-family: 'Outfit', sans-serif;
+    font-family: "Outfit", sans-serif;
 
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  .font-display {
+    font-family: var(--font-algerian) !important;
   }
 
   h1,
@@ -179,17 +179,15 @@
   h4,
   h5,
   h6 {
-
-    font-family: 'Cinzel', serif;
-
+    font-family: var(--font-algerian);
     letter-spacing: 0.03em;
 
-    color: #10253F;
+    color: #10253f;
   }
 
   ::selection {
-    background: #49C5F6;
-    color: #10253F;
+    background: #49c5f6;
+    color: #10253f;
   }
 
   button:not(:disabled),
@@ -203,7 +201,6 @@
 }
 
 @layer components {
-
   /*
   |--------------------------------------------------------------------------
   | CONTAINER
@@ -211,7 +208,6 @@
   */
 
   .container {
-
     width: 100%;
 
     margin-left: auto;
@@ -222,7 +218,6 @@
   }
 
   @media (min-width: 640px) {
-
     .container {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -230,7 +225,6 @@
   }
 
   @media (min-width: 1024px) {
-
     .container {
       padding-left: 3rem;
       padding-right: 3rem;
@@ -245,8 +239,7 @@
   */
 
   .wmh-title {
-
-    font-family: 'Cinzel', serif;
+    font-family: "Cinzel", serif;
 
     font-weight: 700;
 
@@ -254,12 +247,11 @@
 
     text-transform: uppercase;
 
-    color: #10253F;
+    color: #10253f;
   }
 
   .wmh-subtitle {
-
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
 
     font-size: 0.75rem;
 
@@ -267,12 +259,11 @@
 
     text-transform: uppercase;
 
-    color: #10253F;
+    color: #10253f;
   }
 
   .section-num {
-
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
 
     font-size: 0.68rem;
 
@@ -282,18 +273,17 @@
 
     text-transform: uppercase;
 
-    color: #10253F;
+    color: #10253f;
   }
 
   .section-heading {
-
-    font-family: 'Cinzel', serif;
+    font-family: "Cinzel", serif;
 
     font-weight: 700;
 
     line-height: 1.1;
 
-    color: #10253F;
+    color: #10253f;
   }
 
   /*
@@ -303,34 +293,27 @@
   */
 
   .wmh-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.45),
+      rgba(234, 217, 163, 0.35)
+    );
 
-    background:
-      linear-gradient(
-        145deg,
-        rgba(255,255,255,0.45),
-        rgba(234,217,163,0.35)
-      );
-
-    border:
-      1px solid rgba(16,37,63,0.08);
+    border: 1px solid rgba(16, 37, 63, 0.08);
 
     backdrop-filter: blur(12px);
 
-    box-shadow:
-      0 10px 40px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
   }
 
   .review-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.55),
+      rgba(245, 240, 181, 0.45)
+    );
 
-    background:
-      linear-gradient(
-        145deg,
-        rgba(255,255,255,0.55),
-        rgba(245,240,181,0.45)
-      );
-
-    border:
-      1px solid rgba(16,37,63,0.06);
+    border: 1px solid rgba(16, 37, 63, 0.06);
 
     padding: 2rem;
 
@@ -340,20 +323,17 @@
 
     backdrop-filter: blur(12px);
 
-    box-shadow:
-      0 10px 30px rgba(0,0,0,0.04);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
   }
 
   .review-card::before {
-
     content: '"';
 
-    font-family: 'Cinzel', serif;
+    font-family: "Cinzel", serif;
 
     font-size: 5rem;
 
-    color:
-      rgba(16,37,63,0.08);
+    color: rgba(16, 37, 63, 0.08);
 
     position: absolute;
 
@@ -370,8 +350,7 @@
   */
 
   .btn-gold {
-
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
 
     font-weight: 600;
 
@@ -381,11 +360,11 @@
 
     text-transform: uppercase;
 
-    background: #10253F;
+    background: #10253f;
 
-    border: 1px solid #10253F;
+    border: 1px solid #10253f;
 
-    color: #F5F0B5;
+    color: #f5f0b5;
 
     padding: 0.95rem 2.5rem;
 
@@ -397,20 +376,17 @@
   }
 
   .btn-gold:hover {
+    background: #49c5f6;
 
-    background: #49C5F6;
+    border-color: #49c5f6;
 
-    border-color: #49C5F6;
+    color: #10253f;
 
-    color: #10253F;
-
-    box-shadow:
-      0 0 30px rgba(73,197,246,0.22);
+    box-shadow: 0 0 30px rgba(73, 197, 246, 0.22);
   }
 
   .btn-gold-solid {
-
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
 
     font-weight: 600;
 
@@ -420,11 +396,11 @@
 
     text-transform: uppercase;
 
-    background: #49C5F6;
+    background: #49c5f6;
 
-    border: 1px solid #49C5F6;
+    border: 1px solid #49c5f6;
 
-    color: #10253F;
+    color: #10253f;
 
     padding: 0.95rem 2.5rem;
 
@@ -432,10 +408,9 @@
   }
 
   .btn-gold-solid:hover {
+    background: #10253f;
 
-    background: #10253F;
-
-    color: #F5F0B5;
+    color: #f5f0b5;
   }
 
   /*
@@ -445,9 +420,7 @@
   */
 
   .service-item {
-
-    border-bottom:
-      1px solid rgba(16,37,63,0.08);
+    border-bottom: 1px solid rgba(16, 37, 63, 0.08);
 
     padding: 1.5rem 0;
 
@@ -463,8 +436,7 @@
   }
 
   .service-item:hover {
-
-    color: #10253F;
+    color: #10253f;
 
     transform: translateX(6px);
   }
@@ -476,19 +448,17 @@
   */
 
   .gold-border-left {
-
-    border-left: 2px solid #49C5F6;
+    border-left: 2px solid #49c5f6;
 
     padding-left: 1.5rem;
   }
 
   .gold-divider {
-
     width: 4rem;
 
     height: 1px;
 
-    background: #49C5F6;
+    background: #49c5f6;
 
     display: block;
   }
@@ -500,14 +470,12 @@
   */
 
   .gallery-img {
-
     overflow: hidden;
 
     position: relative;
   }
 
   .gallery-img img {
-
     width: 100%;
     height: 100%;
 
@@ -519,7 +487,6 @@
   }
 
   .gallery-img:hover img {
-
     transform: scale(1.06);
 
     opacity: 0.94;
@@ -532,7 +499,6 @@
   */
 
   .sticky-nav {
-
     position: fixed;
 
     top: 0;
@@ -547,14 +513,11 @@
   }
 
   .sticky-nav.scrolled {
-
-    background:
-      rgba(245,240,181,0.82);
+    background: rgba(245, 240, 181, 0.82);
 
     backdrop-filter: blur(14px);
 
-    border-bottom:
-      1px solid rgba(16,37,63,0.08);
+    border-bottom: 1px solid rgba(16, 37, 63, 0.08);
   }
 
   /*
@@ -564,18 +527,16 @@
   */
 
   .hero-overlay {
-
     position: absolute;
 
     inset: 0;
 
-    background:
-      linear-gradient(
-        to right,
-        rgba(16,37,63,0.78),
-        rgba(16,37,63,0.45),
-        rgba(16,37,63,0.2)
-      );
+    background: linear-gradient(
+      to right,
+      rgba(16, 37, 63, 0.78),
+      rgba(16, 37, 63, 0.45),
+      rgba(16, 37, 63, 0.2)
+    );
   }
 
   /*
@@ -586,18 +547,15 @@
 
   .form-input,
   .form-select {
+    background: rgba(255, 255, 255, 0.55);
 
-    background:
-      rgba(255,255,255,0.55);
+    border: 1px solid rgba(16, 37, 63, 0.08);
 
-    border:
-      1px solid rgba(16,37,63,0.08);
-
-    color: #10253F;
+    color: #10253f;
 
     padding: 0.95rem 1rem;
 
-    font-family: 'Outfit', sans-serif;
+    font-family: "Outfit", sans-serif;
 
     font-size: 0.92rem;
 
@@ -612,24 +570,19 @@
 
   .form-input:focus,
   .form-select:focus {
+    border-color: #49c5f6;
 
-    border-color: #49C5F6;
-
-    background:
-      rgba(255,255,255,0.75);
+    background: rgba(255, 255, 255, 0.75);
   }
 
   .form-input::placeholder {
-
-    color:
-      rgba(16,37,63,0.45);
+    color: rgba(16, 37, 63, 0.45);
   }
 
   .form-select option {
+    background: #f5f0b5;
 
-    background: #F5F0B5;
-
-    color: #10253F;
+    color: #10253f;
   }
 
   /*
@@ -639,7 +592,6 @@
   */
 
   .fade-in {
-
     opacity: 0;
 
     transform: translateY(24px);
@@ -650,7 +602,6 @@
   }
 
   .fade-in.visible {
-
     opacity: 1;
 
     transform: translateY(0);
@@ -663,45 +614,38 @@
   */
 
   .luxury-border {
-
-    border:
-      1px solid rgba(16,37,63,0.08);
+    border: 1px solid rgba(16, 37, 63, 0.08);
   }
 
   .luxury-shadow {
-
-    box-shadow:
-      0 10px 40px rgba(0,0,0,0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
   }
 
   .glass-light {
-
-    background:
-      rgba(255,255,255,0.42);
+    background: rgba(255, 255, 255, 0.42);
 
     backdrop-filter: blur(12px);
 
-    border:
-      1px solid rgba(255,255,255,0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
   }
 
   .text-gold {
-    color: #10253F;
+    color: #10253f;
   }
 
   .text-cream {
-    color: #F5F0B5;
+    color: #f5f0b5;
   }
 
   .bg-navy {
-    background: #10253F;
+    background: #10253f;
   }
 
   .bg-gold {
-    background: #49C5F6;
+    background: #49c5f6;
   }
 
   .bg-cream {
-    background: #F5F0B5;
+    background: #f5f0b5;
   }
 }

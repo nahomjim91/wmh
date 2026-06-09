@@ -53,10 +53,10 @@ export function Nav() {
           whileTap={{ scale: 0.97 }}
         >
           <span
-            className={`font-bold text-xl sm:text-2xl transition-colors duration-300 ${
+            className={`font-display  text-2xl sm:text-2xl transition-colors duration-300 ${
               scrolled ? "text-[#10253F]" : "text-white"
             }`}
-            style={{ fontFamily: "'Cinzel', serif", letterSpacing: "0.08em" }}
+            style={{ letterSpacing: "0.08em" }}
           >
             WMH
           </span>

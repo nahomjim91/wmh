@@ -45,8 +45,8 @@ export function Footer() {
             itemType="https://schema.org/BarberShop"
           >
             <div
-              className="font-bold tracking-widest text-2xl mb-1"
-              style={{ fontFamily: "'Cinzel', serif", color: CREAM }}
+              className="font-display tracking-widest text-2xl mb-1"
+              style={{ color: CREAM }}
               itemProp="name"
             >
               WMH

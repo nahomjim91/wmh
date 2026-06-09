@@ -67,8 +67,8 @@ export function FinalCTASection() {
 
           {/* Heading */}
           <motion.h2
-            className="font-bold leading-tight mb-6 tracking-wide text-5xl md:text-6xl lg:text-7xl"
-            style={{ fontFamily: "'Cinzel', serif", color: CREAM }}
+            className="font-display leading-tight mb-6 tracking-wide text-5xl md:text-6xl lg:text-7xl"
+            style={{ color: CREAM }}
           >
             {[
               { text: "Ready for Your", color: CREAM },

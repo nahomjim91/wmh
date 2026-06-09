@@ -20,8 +20,8 @@ export function ServicesSection() {
           <SectionLabel>III — Services</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
-            className="font-bold leading-tight mt-3 mb-6 text-4xl md:text-5xl"
-            style={{ fontFamily: "'Cinzel', serif", color: NAVY }}
+            className="font-display  leading-tight mt-3 mb-6 text-4xl md:text-5xl"
+            style={{ color: NAVY }}
           >
             Services That Keep You<br />
             <span style={{ color: SKY }}>Looking Sharp</span>
@@ -71,8 +71,8 @@ export function ServicesSection() {
                   <div>
                     {/* ✅ itemProp="name" — Google indexes service names */}
                     <div
-                      className="font-semibold text-lg mb-1"
-                      style={{ fontFamily: FONT_DISPLAY, color: NAVY }}
+                      // className="font-semibold text-lg mb-1"
+                      className="font-display" style={{ color: NAVY }}
                       itemProp="name"
                     >
                       {s.name}

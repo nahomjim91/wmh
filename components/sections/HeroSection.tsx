@@ -71,8 +71,8 @@ export function HeroSection() {
 
           {/* ✅ Semantic h1 — visible, keyword-rich, used by Google for ranking */}
           <motion.h1
-            className="font-bold leading-tight mb-8 tracking-wide text-4xl md:text-5xl lg:text-6xl"
-            style={{ fontFamily: "'Cinzel', serif", color: CREAM }}
+            className="font-display leading-tight mb-8 tracking-wide text-4xl md:text-5xl lg:text-6xl"
+            style={{ color: CREAM }}
           >
             {[
               { text: "Winnipeg's Go-To Spot", color: CREAM },
