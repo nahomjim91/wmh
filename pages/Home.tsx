@@ -46,19 +46,6 @@ function useFadeIn(delay = 0) {
   return ref;
 }
 
-// ── Stars component ──────────────────────────────────────────────────────────
-function Stars({ count = 5 }: { count?: number }) {
-  return (
-    <div style={{ display: "flex", gap: 2 }}>
-      {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill="#B8962E">
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 // ── Shared styles ─────────────────────────────────────────────────────────────
 const FONT_DISPLAY = "'Cormorant Garamond', serif";
 const FONT_BODY = "'Outfit', sans-serif";
@@ -101,7 +88,7 @@ function Nav() {
 
         {/* Desktop nav links */}
         <div style={{ display: "flex", alignItems: "center", gap: "2rem" }} className="hidden-mobile">
-          {[["Services", "services"], ["Reviews", "reviews"], ["Gallery", "gallery"], ["Contact", "booking"]].map(([label, id]) => (
+          {[["Services", "services"], ["Gallery", "gallery"], ["Contact", "booking"]].map(([label, id]) => (
             <button key={id} onClick={() => scrollTo(id)} style={{ ...labelStyle, fontSize: "0.62rem", color: "rgba(240,237,232,0.6)", background: "none", border: "none", transition: "color 0.3s" }}
               onMouseEnter={e => (e.currentTarget.style.color = GOLD)}
               onMouseLeave={e => (e.currentTarget.style.color = "rgba(240,237,232,0.6)")}
@@ -131,7 +118,7 @@ function Nav() {
       {menuOpen && (
         <div style={{ background: "rgba(13,13,13,0.98)", borderTop: `1px solid rgba(184,150,46,0.15)`, padding: "1.5rem 1.25rem 2rem" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-            {[["Services", "services"], ["Reviews", "reviews"], ["Gallery", "gallery"], ["Contact", "booking"], ["Location", "location"]].map(([label, id]) => (
+            {[["Services", "services"], ["Gallery", "gallery"], ["Contact", "booking"], ["Location", "location"]].map(([label, id]) => (
               <button key={id} onClick={() => scrollTo(id)} style={{ ...labelStyle, fontSize: "0.7rem", color: WHITE, textAlign: "left", background: "none", border: "none" }}>{label}</button>
             ))}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "0.5rem" }}>
@@ -182,13 +169,6 @@ function HeroSection() {
               Call Us
             </a>
           </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginTop: "2.5rem" }}>
-            <Stars />
-            <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.55)" }}>
-              4.9 rating · 100+ happy clients in Winnipeg
-            </span>
-          </div>
         </div>
       </div>
 
@@ -196,60 +176,6 @@ function HeroSection() {
       <div style={{ position: "absolute", bottom: "2rem", right: "2.5rem", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}>
         <span style={{ ...labelStyle, fontSize: "0.5rem", color: "rgba(240,237,232,0.3)", writingMode: "vertical-rl" }}>Scroll</span>
         <div style={{ width: 1, height: 44, background: `linear-gradient(to bottom, ${GOLD}80, transparent)` }} />
-      </div>
-    </section>
-  );
-}
-
-// ── Social Proof Section ──────────────────────────────────────────────────────
-function SocialProofSection() {
-  const ref = useFadeIn();
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
-  const reviews = [
-    { name: "Marcus T.", text: "Best barbershop in Winnipeg. Walked in without an appointment and got the cleanest fade I've ever had. Will not go anywhere else.", rating: 5, service: "Skin Fade" },
-    { name: "Jordan K.", text: "Makes you look like a king every single time. The attention to detail is unmatched. My go-to spot for the past two years.", rating: 5, service: "Fade + Beard Trim" },
-    { name: "David R.", text: "Consistent quality, friendly staff, and a great atmosphere. Exactly what a premium barbershop should be. Highly recommend.", rating: 5, service: "Classic Haircut" },
-  ];
-
-  return (
-    <section id="reviews" style={{ background: BG, padding: "6rem 0" }}>
-      <div className="container">
-        <div ref={ref} className="fade-in">
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.875rem", marginBottom: "3.5rem" }}>
-            <span style={labelStyle}>II — Social Proof</span>
-            <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1.1, color: WHITE }}>
-              Trusted by 100+ Clients<br />
-              <em style={{ fontStyle: "italic", color: GOLD }}>in Winnipeg</em>
-            </h2>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginTop: "0.25rem" }}>
-              <Stars />
-              <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "1.4rem", color: GOLD }}>4.9</span>
-              <span style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.45)" }}>/ 5.0 on Google Reviews</span>
-            </div>
-          </div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.25rem", marginBottom: "3rem" }}>
-            {reviews.map((r, i) => (
-              <div key={i} className="review-card">
-                <Stars count={r.rating} />
-                <p style={{ fontFamily: FONT_BODY, fontSize: "0.9rem", lineHeight: 1.75, color: "rgba(240,237,232,0.78)", margin: "1rem 0 1.25rem", position: "relative", zIndex: 1 }}>
-                  {r.text}
-                </p>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <span style={{ fontFamily: FONT_LABEL, fontWeight: 600, fontSize: "0.72rem", color: WHITE }}>{r.name}</span>
-                  <span style={{ ...labelStyle, fontSize: "0.55rem", color: GOLD }}>{r.service}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ textAlign: "center" }}>
-            <button onClick={() => scrollTo("booking")} className="btn-gold" style={{ fontSize: "0.7rem", padding: "0.9rem 2.25rem" }}>
-              Book Your Cut Now
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -278,7 +204,7 @@ function ServicesSection() {
         <div ref={ref} className="fade-in" style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2rem", marginBottom: "3rem", alignItems: "start" }}>
           <div style={{ display: "grid", gap: "2rem", gridTemplateColumns: "1fr" }} className="services-header-grid">
             <div>
-              <span style={labelStyle}>III — Services</span>
+              <span style={labelStyle}>II — Services</span>
               <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.1, color: WHITE, marginTop: "0.875rem", marginBottom: "1.25rem" }}>
                 Services That Keep You<br />
                 <em style={{ fontStyle: "italic", color: GOLD }}>Looking Sharp</em>
@@ -349,7 +275,7 @@ function WhyUsSection() {
 
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
         <div ref={ref} className="fade-in" style={{ marginBottom: "3.5rem" }}>
-          <span style={labelStyle}>IV — Why Choose Us</span>
+          <span style={labelStyle}>III — Why Choose Us</span>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1.1, color: WHITE, marginTop: "0.875rem", marginBottom: "1rem" }}>
             Why Clients<br />
             <em style={{ fontStyle: "italic", color: GOLD }}>Keep Coming Back</em>
@@ -385,7 +311,7 @@ function GallerySection() {
     <section id="gallery" style={{ background: BG2, padding: "6rem 0" }}>
       <div className="container">
         <div ref={ref} className="fade-in" style={{ marginBottom: "3rem" }}>
-          <span style={labelStyle}>V — Gallery</span>
+          <span style={labelStyle}>IV — Gallery</span>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1.1, color: WHITE, marginTop: "0.875rem" }}>
             Real Cuts.<br />
             <em style={{ fontStyle: "italic", color: GOLD }}>Real Results.</em>
@@ -447,7 +373,7 @@ function BookingSection() {
         <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "3.5rem", alignItems: "start" }} className="booking-grid">
           {/* Left: copy */}
           <div ref={leftRef} className="fade-in">
-            <span style={labelStyle}>VI — Priority Booking</span>
+            <span style={labelStyle}>V — Priority Booking</span>
             <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1.1, color: WHITE, marginTop: "0.875rem", marginBottom: "1.25rem" }}>
               Get Priority Booking<br />
               <em style={{ fontStyle: "italic", color: GOLD }}>&amp; Exclusive Offers</em>
@@ -535,7 +461,7 @@ function LocationSection() {
     <section id="location" style={{ background: BG2, padding: "6rem 0" }}>
       <div className="container">
         <div ref={ref} className="fade-in" style={{ marginBottom: "3rem" }}>
-          <span style={labelStyle}>VII — Location</span>
+          <span style={labelStyle}>VI — Location</span>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", lineHeight: 1.1, color: WHITE, marginTop: "0.875rem", marginBottom: "2rem" }}>
             Visit Us<br />
             <em style={{ fontStyle: "italic", color: GOLD }}>in Winnipeg</em>
@@ -584,7 +510,7 @@ function FinalCTASection() {
 
       <div className="container" style={{ position: "relative", zIndex: 1, textAlign: "center" }}>
         <div ref={ref} className="fade-in">
-          <span style={{ ...labelStyle, display: "block", marginBottom: "1.5rem" }}>VIII — Ready?</span>
+          <span style={{ ...labelStyle, display: "block", marginBottom: "1.5rem" }}>VII — Ready?</span>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1.05, color: WHITE, marginBottom: "1.5rem" }}>
             Ready for Your<br />
             <em style={{ fontStyle: "italic", color: GOLD }}>Best Cut?</em>
@@ -625,7 +551,7 @@ function Footer() {
           <div>
             <div style={{ ...labelStyle, fontSize: "0.58rem", color: GOLD, marginBottom: "1rem" }}>Navigate</div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
-              {[["Services", "services"], ["Reviews", "reviews"], ["Gallery", "gallery"], ["Book Now", "booking"], ["Location", "location"]].map(([label, id]) => (
+              {[["Services", "services"], ["Gallery", "gallery"], ["Book Now", "booking"], ["Location", "location"]].map(([label, id]) => (
                 <button key={id} onClick={() => scrollTo(id)} style={{ fontFamily: FONT_BODY, fontSize: "0.82rem", color: "rgba(240,237,232,0.4)", textAlign: "left", background: "none", border: "none", transition: "color 0.3s" }}
                   onMouseEnter={e => (e.currentTarget.style.color = WHITE)}
                   onMouseLeave={e => (e.currentTarget.style.color = "rgba(240,237,232,0.4)")}
@@ -648,10 +574,6 @@ function Footer() {
           <span style={{ fontFamily: FONT_BODY, fontSize: "0.72rem", color: "rgba(240,237,232,0.22)" }}>
             © {new Date().getFullYear()} WMH Barber Shop. All rights reserved.
           </span>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Stars count={5} />
-            <span style={{ fontFamily: FONT_BODY, fontSize: "0.72rem", color: "rgba(240,237,232,0.22)" }}>4.9 on Google</span>
-          </div>
         </div>
       </div>
     </footer>
@@ -712,7 +634,6 @@ export default function Home() {
       `}</style>
       <Nav />
       <HeroSection />
-      <SocialProofSection />
       <ServicesSection />
       <WhyUsSection />
       <GallerySection />
