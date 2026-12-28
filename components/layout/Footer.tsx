@@ -1,7 +1,6 @@
 // components/layout/Footer.tsx
 "use client";
 import { motion } from "framer-motion";
-import { Stars } from "@/components/ui/Stars";
 import {
   SKY, NAVY, CREAM,
   FONT_BODY, FONT_LABEL,
@@ -183,15 +182,6 @@ export function Footer() {
             >
               © {new Date().getFullYear()} WMH Barber Shop. All rights reserved.
             </span>
-            <div className="flex items-center gap-2">
-              <Stars count={5} />
-              <span
-                className="text-xs"
-                style={{ fontFamily: FONT_BODY, color: "rgba(245,240,181,0.25)" }}
-              >
-                4.8 on Google
-              </span>
-            </div>
           </div>
 
           {/* Developer credit */}
