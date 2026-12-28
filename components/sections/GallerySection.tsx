@@ -32,7 +32,7 @@ export function GallerySection() {
 
         {/* Header */}
         <motion.div variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce} className="mb-12">
-          <SectionLabel>V — Gallery</SectionLabel>
+          <SectionLabel>IV — Gallery</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
             className="font-display leading-tight mt-3 text-4xl md:text-5xl"

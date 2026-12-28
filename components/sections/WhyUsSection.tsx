@@ -36,7 +36,7 @@ export function WhyUsSection() {
           viewport={vpOnce}
           className="mb-16"
         >
-          <SectionLabel>IV — Why Choose Us</SectionLabel>
+          <SectionLabel>III — Why Choose Us</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
             className="font-display leading-tight mt-3 mb-5 text-4xl md:text-5xl"

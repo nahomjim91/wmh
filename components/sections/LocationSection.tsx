@@ -36,7 +36,7 @@ export function LocationSection() {
           viewport={vpOnce}
           className="mb-14"
         >
-          <SectionLabel>VII — Location</SectionLabel>
+          <SectionLabel>VI — Location</SectionLabel>
           <motion.h2
             variants={fadeUpDramatic}
             className="font-display leading-tight mt-3 mb-10 text-4xl md:text-5xl"

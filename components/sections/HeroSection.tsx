@@ -1,7 +1,6 @@
 // components/sections/HeroSection.tsx
 "use client";
 import { motion } from "framer-motion";
-import { Stars } from "@/components/ui/Stars";
 import { SKY, CREAM, BEIGE2, HERO_IMG, scrollTo } from "@/lib/constants";
 import {
   staggerHero, staggerFast,
@@ -118,17 +117,6 @@ export function HeroSection() {
             >
               Call Us
             </motion.a>
-          </motion.div>
-
-          {/* ✅ Rating updated to match real 4.8 from Google Business Profile */}
-          <motion.div variants={fadeUpSm} className="flex items-center gap-3 mt-10">
-            <Stars />
-            <span
-              className="text-sm"
-              style={{ color: "rgba(245,240,181,0.5)", fontFamily: "'Outfit', sans-serif" }}
-            >
-              4.8 rating · 150+ happy clients in Winnipeg
-            </span>
           </motion.div>
         </motion.div>
       </div>

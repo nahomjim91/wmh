@@ -29,7 +29,7 @@ export function BookingSection() {
 
           {/* ── Left ── */}
           <motion.div variants={staggerSlow} initial="hidden" whileInView="visible" viewport={vpOnce}>
-            <SectionLabel>VI — Priority Booking</SectionLabel>
+            <SectionLabel>V — Priority Booking</SectionLabel>
 
             <motion.h2
               variants={fadeUpDramatic}
