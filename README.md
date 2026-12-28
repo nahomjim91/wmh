@@ -6,13 +6,13 @@ Website design for a barbershop in Winnipeg, with a retro look built around the 
 
 ## Features
 
-- Services, gallery, reviews, booking and location on one page
+- Services, gallery, booking and location on one page
 - Call and booking buttons fixed to the bottom of the screen on phones
 - Map and directions
 - Custom "not found" page and social sharing image
 - Structured data and sitemap for local search
 
-The booking link and reviews are placeholders until the shop provides its own.
+The booking link is a placeholder until the shop provides its own.
 
 ## Built with
 
