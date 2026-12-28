@@ -56,27 +56,6 @@ export const GALLERY_IMGS = [
 ] as const;
 
 // ── Static data ───────────────────────────────────────────────────────────────
-export const REVIEWS = [
-  {
-    name:    "Marcus T.",
-    text:    "Best barbershop in Winnipeg. Walked in without an appointment and got the cleanest fade I've ever had. Will not go anywhere else.",
-    rating:  5,
-    service: "Skin Fade",
-  },
-  {
-    name:    "Jordan K.",
-    text:    "Makes you look like a king every single time. The attention to detail is unmatched. My go-to spot for the past two years.",
-    rating:  5,
-    service: "Fade + Beard Trim",
-  },
-  {
-    name:    "David R.",
-    text:    "Consistent quality, friendly staff, and a great atmosphere. Exactly what a premium barbershop should be. Highly recommend.",
-    rating:  5,
-    service: "Classic Haircut",
-  },
-] as const;
-
 export const SERVICES = [
   { name: "Classic Haircut",      desc: "Timeless cuts tailored to your style",             price: "From $25" },
   { name: "Skin Fade / Mid Fade", desc: "Precision gradient fades, seamlessly blended",      price: "From $30" },
@@ -110,14 +89,12 @@ export const HOURS_GRID = [
 
 export const NAV_LINKS = [
   ["Services", "services"],
-  ["Reviews",  "reviews"],
   ["Gallery",  "gallery"],
   ["Contact",  "booking"],
 ] as const;
 
 export const FOOTER_NAV_LINKS = [
   ["Services", "services"],
-  ["Reviews",  "reviews"],
   ["Gallery",  "gallery"],
   ["Book Now", "booking"],
   ["Location", "location"],

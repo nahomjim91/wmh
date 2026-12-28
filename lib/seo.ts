@@ -94,7 +94,7 @@ export const metadata: Metadata = {
 };
 
 // ── Local Business JSON-LD schema ─────────────────────────────────────────────
-// Tells Google this is a real physical business with location, hours, rating.
+// Tells Google this is a real physical business with location and hours.
 export const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type":    "BarberShop",
@@ -138,51 +138,6 @@ export const localBusinessSchema = {
       dayOfWeek:  ["Sunday"],
       opens:      "12:00",
       closes:     "20:30",
-    },
-  ],
-
-  aggregateRating: {
-    "@type":       "AggregateRating",
-    ratingValue:   "4.8",
-    bestRating:    "5",
-    worstRating:   "1",
-    reviewCount:   "154",
-  },
-
-  // Individual reviews — helps Google display stars in search results
-  review: [
-    {
-      "@type": "Review",
-      author:  { "@type": "Person", name: "John T." },
-      reviewRating: {
-        "@type":       "Rating",
-        ratingValue:   "5",
-        bestRating:    "5",
-      },
-      reviewBody:
-        "They did a perfect hair cut. Ben gave me a hair cut and I am very happy. So if you want a hair cut I would recommend WMH Barber Shop.",
-    },
-    {
-      "@type": "Review",
-      author:  { "@type": "Person", name: "Shawn K." },
-      reviewRating: {
-        "@type":       "Rating",
-        ratingValue:   "5",
-        bestRating:    "5",
-      },
-      reviewBody:
-        "Best prices on the best skin fades and mid fades. Straight razor shaves and hot towels also available. Walk-ins welcome but book to secure a seat — you won't be disappointed.",
-    },
-    {
-      "@type": "Review",
-      author:  { "@type": "Person", name: "Dario W." },
-      reviewRating: {
-        "@type":       "Rating",
-        ratingValue:   "5",
-        bestRating:    "5",
-      },
-      reviewBody:
-        "Really enjoyed the service here. Easy parking and my trim was top notch. My barber was Philipos — check him out if you're looking for a proper trim.",
     },
   ],
 
