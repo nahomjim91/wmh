@@ -306,43 +306,6 @@
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
   }
 
-  .review-card {
-    background: linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.55),
-      rgba(245, 240, 181, 0.45)
-    );
-
-    border: 1px solid rgba(16, 37, 63, 0.06);
-
-    padding: 2rem;
-
-    position: relative;
-
-    overflow: hidden;
-
-    backdrop-filter: blur(12px);
-
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-  }
-
-  .review-card::before {
-    content: '"';
-
-    font-family: "Cinzel", serif;
-
-    font-size: 5rem;
-
-    color: rgba(16, 37, 63, 0.08);
-
-    position: absolute;
-
-    top: -0.8rem;
-    left: 1rem;
-
-    line-height: 1;
-  }
-
   /*
   |--------------------------------------------------------------------------
   | BUTTONS

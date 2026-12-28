@@ -47,12 +47,6 @@ export default function OgImage() {
         <div style={{ fontSize: 22, color: "rgba(245,240,181,0.6)", letterSpacing: "0.05em" }}>
           612 Ellice Ave, Winnipeg · (204) 505-3672
         </div>
-
-        {/* Rating */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 32 }}>
-          <div style={{ fontSize: 20, color: "#49C5F6" }}>★★★★★</div>
-          <div style={{ fontSize: 18, color: "rgba(245,240,181,0.5)" }}>4.8 · 150+ Reviews on Google</div>
-        </div>
       </div>
     ),
     { ...size }
